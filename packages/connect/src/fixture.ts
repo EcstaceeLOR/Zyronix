@@ -43,6 +43,8 @@ export type Fault = "hang" | "drop" | "http-500" | "rpc-error" | "not-json" | "o
 export interface FixtureState {
   passphrase: string;
   ledger: number;
+  /** Milliseconds. Fixed by tools that need identical output every run. */
+  now: () => number;
   /** Seconds between the reported close time and now. */
   ledgerAge: number;
   profileActive: boolean;
@@ -87,7 +89,7 @@ export async function addInference(state: FixtureState, request: HorizonRequest,
 export async function createFixtureState() {
   const c = fixtureConfig;
   const state: FixtureState = {
-    passphrase: Networks.TESTNET, ledger: FIXTURE_LEDGER, ledgerAge: 3, profileActive: true, relation: "AtlasThreshold",
+    passphrase: Networks.TESTNET, ledger: FIXTURE_LEDGER, now: Date.now, ledgerAge: 3, profileActive: true, relation: "AtlasThreshold",
     policy: { profile: c.policy.profile, minimum: c.policy.minimum, max_age_ledgers: c.policy.max_age_ledgers },
     binding: { issuer: c.issuer.address, policy: c.policy.id },
     wasm: Object.fromEntries([c.issuer, c.registry, c.delegation!, c.inference!, c.application!].map(p => [p.address, p.wasm])),
@@ -250,7 +252,7 @@ export async function startFixture(state: FixtureState): Promise<FixtureServer> 
     if (method === "getNetwork") result = { passphrase: state.passphrase, protocolVersion: 30 };
     else if (method === "getLedgerEntries") result = { latestLedger: state.ledger, entries: params.keys.map((key: string) => instance(state, key)).filter(Boolean) };
     else if (method === "getTransaction") result = { status: "NOT_FOUND", latestLedger: state.ledger, 
-      latestLedgerCloseTime: String(Math.floor(Date.now() / 1000) - state.ledgerAge), oldestLedger: 1, oldestLedgerCloseTime: "1" };
+      latestLedgerCloseTime: String(Math.floor(state.now() / 1000) - state.ledgerAge), oldestLedger: 1, oldestLedgerCloseTime: "1" };
     else if (call) {
       const data = new SorobanDataBuilder().setResourceFee(400).build().toXDR("base64");
       try {

@@ -1,0 +1,526 @@
+{
+ "notice": "Synthetic decisions from the offline fixture ledger. Not Stellar data.",
+ "scenarios": [
+  {
+   "id": "valid",
+   "title": "Valid passport",
+   "request": {
+    "subject": "GBBZWGQE6MZEFTKGGPDEW6X2MJIGVKFHIPH2UILG26ZYIGXAB5LW2VMP",
+    "passport": "3bd1a76494b048198c6b538df9fb64421b4a1a44dfebc07c15bb3cd491cd13e5"
+   },
+   "decision": {
+    "schema": "zyronix-connect-decision-v1",
+    "outcome": "allowed",
+    "reasons": [
+     "policy_satisfied"
+    ],
+    "network": "testnet",
+    "source": {
+     "mode": "fixture",
+     "evidence": "current_ledger_read",
+     "index": "not_used"
+    },
+    "contracts": {
+     "registry": "CDZHHEWEANPKDWQTBNL563RSU76YTSPRT4T3FTGWAVSKKMFYNHO2GGWL",
+     "issuer": "CC2TDTPAIZHC5LHAXKKKFFXZCKJKXHVNAL2QLYTOBXAKWPYHCFIIK4SI",
+     "verifier": "CCZK6UQB4XK72I6ZIVM7E5AFJR6FKJMB6FTJMXBI2RVFKYRMTUKSTCX7"
+    },
+    "policy": {
+     "id": "6f4646286ffaa1cb7b0f68172ef19c8aecfcb767ecfee82a5546303093925dfe",
+     "profile": "eeafdf716ec2fe1409ff7febb172dc31b85d1d3079c6ea7bde6e509e3ddb88ae",
+     "minimum": 12,
+     "max_age_ledgers": 10000
+    },
+    "request": {
+     "subject": "GBBZWGQE6MZEFTKGGPDEW6X2MJIGVKFHIPH2UILG26ZYIGXAB5LW2VMP",
+     "passport": "3bd1a76494b048198c6b538df9fb64421b4a1a44dfebc07c15bb3cd491cd13e5",
+     "inference_action": null
+    },
+    "credential": {
+     "status": "active",
+     "certificate": "45d014e3de67d273df07d807b8e5dee06b4663403c2b70f5ea876526c03b39c1",
+     "issued_at": 4999100,
+     "expires_at": 5050000
+    },
+    "inference": {
+     "required": false,
+     "status": "not_required"
+    },
+    "observed": {
+     "from_ledger": 5000000,
+     "to_ledger": 5000000,
+     "ledger_closed_at": 1798243197,
+     "evaluated_at": 1798243200
+    },
+    "freshness": {
+     "max_age_seconds": 60,
+     "expires_at": 1798243257
+    },
+    "limitations": [
+     "Synthetic fixture data. No ledger was read.",
+     "Separate ledger reads are not one atomic snapshot. State can change after the observed ledger.",
+     "An application decision is not an on-chain acceptance and consumes no credential.",
+     "A passport covers a benchmark evaluation. It does not show which model the agent is running.",
+     "Development setup on Stellar Testnet. Circuits, contracts and this layer have had no independent review."
+    ],
+    "decision_id": "5361d537d3505b98cdd819d7e271d8f10495a2414706eb89bf164d76b59bd943"
+   }
+  },
+  {
+   "id": "revoked",
+   "title": "Revoked passport",
+   "request": {
+    "subject": "GBBZWGQE6MZEFTKGGPDEW6X2MJIGVKFHIPH2UILG26ZYIGXAB5LW2VMP",
+    "passport": "ba2106912f4fd5e4f99decc8006a478c91590f8641efe1a8181cf9de95881b82"
+   },
+   "decision": {
+    "schema": "zyronix-connect-decision-v1",
+    "outcome": "denied",
+    "reasons": [
+     "passport_revoked"
+    ],
+    "network": "testnet",
+    "source": {
+     "mode": "fixture",
+     "evidence": "current_ledger_read",
+     "index": "not_used"
+    },
+    "contracts": {
+     "registry": "CDZHHEWEANPKDWQTBNL563RSU76YTSPRT4T3FTGWAVSKKMFYNHO2GGWL",
+     "issuer": "CC2TDTPAIZHC5LHAXKKKFFXZCKJKXHVNAL2QLYTOBXAKWPYHCFIIK4SI",
+     "verifier": "CCZK6UQB4XK72I6ZIVM7E5AFJR6FKJMB6FTJMXBI2RVFKYRMTUKSTCX7"
+    },
+    "policy": {
+     "id": "6f4646286ffaa1cb7b0f68172ef19c8aecfcb767ecfee82a5546303093925dfe",
+     "profile": "eeafdf716ec2fe1409ff7febb172dc31b85d1d3079c6ea7bde6e509e3ddb88ae",
+     "minimum": 12,
+     "max_age_ledgers": 10000
+    },
+    "request": {
+     "subject": "GBBZWGQE6MZEFTKGGPDEW6X2MJIGVKFHIPH2UILG26ZYIGXAB5LW2VMP",
+     "passport": "ba2106912f4fd5e4f99decc8006a478c91590f8641efe1a8181cf9de95881b82",
+     "inference_action": null
+    },
+    "credential": {
+     "status": "revoked",
+     "certificate": "9518f84678c91ca0e4e857437cf7a56f24942de6b1c932da6dc5e94ce3598e40",
+     "issued_at": 4999100,
+     "expires_at": 5050000
+    },
+    "inference": {
+     "required": false,
+     "status": "not_required"
+    },
+    "observed": {
+     "from_ledger": 5000000,
+     "to_ledger": 5000000,
+     "ledger_closed_at": 1798243197,
+     "evaluated_at": 1798243200
+    },
+    "freshness": {
+     "max_age_seconds": 60,
+     "expires_at": 1798243257
+    },
+    "limitations": [
+     "Synthetic fixture data. No ledger was read.",
+     "Separate ledger reads are not one atomic snapshot. State can change after the observed ledger.",
+     "An application decision is not an on-chain acceptance and consumes no credential.",
+     "A passport covers a benchmark evaluation. It does not show which model the agent is running.",
+     "Development setup on Stellar Testnet. Circuits, contracts and this layer have had no independent review."
+    ],
+    "decision_id": "ac67508646ea63bedfb10ce616f3c7515fc2dda6ee544fa2e7c0bf418d579ad5"
+   }
+  },
+  {
+   "id": "expired",
+   "title": "Expired passport",
+   "request": {
+    "subject": "GBBZWGQE6MZEFTKGGPDEW6X2MJIGVKFHIPH2UILG26ZYIGXAB5LW2VMP",
+    "passport": "335ac74881205afb681a8774923137cb737b063eaa0dc0907d50dbf9f8ea707e"
+   },
+   "decision": {
+    "schema": "zyronix-connect-decision-v1",
+    "outcome": "denied",
+    "reasons": [
+     "passport_expired"
+    ],
+    "network": "testnet",
+    "source": {
+     "mode": "fixture",
+     "evidence": "current_ledger_read",
+     "index": "not_used"
+    },
+    "contracts": {
+     "registry": "CDZHHEWEANPKDWQTBNL563RSU76YTSPRT4T3FTGWAVSKKMFYNHO2GGWL",
+     "issuer": "CC2TDTPAIZHC5LHAXKKKFFXZCKJKXHVNAL2QLYTOBXAKWPYHCFIIK4SI",
+     "verifier": "CCZK6UQB4XK72I6ZIVM7E5AFJR6FKJMB6FTJMXBI2RVFKYRMTUKSTCX7"
+    },
+    "policy": {
+     "id": "6f4646286ffaa1cb7b0f68172ef19c8aecfcb767ecfee82a5546303093925dfe",
+     "profile": "eeafdf716ec2fe1409ff7febb172dc31b85d1d3079c6ea7bde6e509e3ddb88ae",
+     "minimum": 12,
+     "max_age_ledgers": 10000
+    },
+    "request": {
+     "subject": "GBBZWGQE6MZEFTKGGPDEW6X2MJIGVKFHIPH2UILG26ZYIGXAB5LW2VMP",
+     "passport": "335ac74881205afb681a8774923137cb737b063eaa0dc0907d50dbf9f8ea707e",
+     "inference_action": null
+    },
+    "credential": {
+     "status": "expired",
+     "certificate": "b0af9369315432c62fc8cb77e1d6b11033b94471c31bbe85c0d93d25a85ea55a",
+     "issued_at": 4999100,
+     "expires_at": 4999990
+    },
+    "inference": {
+     "required": false,
+     "status": "not_required"
+    },
+    "observed": {
+     "from_ledger": 5000000,
+     "to_ledger": 5000000,
+     "ledger_closed_at": 1798243197,
+     "evaluated_at": 1798243200
+    },
+    "freshness": {
+     "max_age_seconds": 60,
+     "expires_at": 1798243257
+    },
+    "limitations": [
+     "Synthetic fixture data. No ledger was read.",
+     "Separate ledger reads are not one atomic snapshot. State can change after the observed ledger.",
+     "An application decision is not an on-chain acceptance and consumes no credential.",
+     "A passport covers a benchmark evaluation. It does not show which model the agent is running.",
+     "Development setup on Stellar Testnet. Circuits, contracts and this layer have had no independent review."
+    ],
+    "decision_id": "129a32f8c71ed78ca189e5215b1346916fd39b2257a1e9802de535a15fc758b5"
+   }
+  },
+  {
+   "id": "certificate-revoked",
+   "title": "Certificate revoked by the issuer",
+   "request": {
+    "subject": "GBBZWGQE6MZEFTKGGPDEW6X2MJIGVKFHIPH2UILG26ZYIGXAB5LW2VMP",
+    "passport": "f48665304231ccc998427a93ac1677d7f4cbf9c4e1f381105452c61aba341914"
+   },
+   "decision": {
+    "schema": "zyronix-connect-decision-v1",
+    "outcome": "denied",
+    "reasons": [
+     "certificate_revoked"
+    ],
+    "network": "testnet",
+    "source": {
+     "mode": "fixture",
+     "evidence": "current_ledger_read",
+     "index": "not_used"
+    },
+    "contracts": {
+     "registry": "CDZHHEWEANPKDWQTBNL563RSU76YTSPRT4T3FTGWAVSKKMFYNHO2GGWL",
+     "issuer": "CC2TDTPAIZHC5LHAXKKKFFXZCKJKXHVNAL2QLYTOBXAKWPYHCFIIK4SI",
+     "verifier": "CCZK6UQB4XK72I6ZIVM7E5AFJR6FKJMB6FTJMXBI2RVFKYRMTUKSTCX7"
+    },
+    "policy": {
+     "id": "6f4646286ffaa1cb7b0f68172ef19c8aecfcb767ecfee82a5546303093925dfe",
+     "profile": "eeafdf716ec2fe1409ff7febb172dc31b85d1d3079c6ea7bde6e509e3ddb88ae",
+     "minimum": 12,
+     "max_age_ledgers": 10000
+    },
+    "request": {
+     "subject": "GBBZWGQE6MZEFTKGGPDEW6X2MJIGVKFHIPH2UILG26ZYIGXAB5LW2VMP",
+     "passport": "f48665304231ccc998427a93ac1677d7f4cbf9c4e1f381105452c61aba341914",
+     "inference_action": null
+    },
+    "credential": {
+     "status": "revoked",
+     "certificate": "3a62d421ce74c6fd051302764eee5e77ae410c37643df5f8495d5b5429d6e16e",
+     "issued_at": 4999100,
+     "expires_at": 5050000
+    },
+    "inference": {
+     "required": false,
+     "status": "not_required"
+    },
+    "observed": {
+     "from_ledger": 5000000,
+     "to_ledger": 5000000,
+     "ledger_closed_at": 1798243197,
+     "evaluated_at": 1798243200
+    },
+    "freshness": {
+     "max_age_seconds": 60,
+     "expires_at": 1798243257
+    },
+    "limitations": [
+     "Synthetic fixture data. No ledger was read.",
+     "Separate ledger reads are not one atomic snapshot. State can change after the observed ledger.",
+     "An application decision is not an on-chain acceptance and consumes no credential.",
+     "A passport covers a benchmark evaluation. It does not show which model the agent is running.",
+     "Development setup on Stellar Testnet. Circuits, contracts and this layer have had no independent review."
+    ],
+    "decision_id": "8a4bab0981f3452b8eaf1b936889776ec22e39f92b15ba670fa3e8285cb35ac2"
+   }
+  },
+  {
+   "id": "other-model",
+   "title": "Passport for another model",
+   "request": {
+    "subject": "GBBZWGQE6MZEFTKGGPDEW6X2MJIGVKFHIPH2UILG26ZYIGXAB5LW2VMP",
+    "passport": "0df6a49ea415bb2bb8fe201ffbac6af63993956701405f1663ad5e180da7ebb2"
+   },
+   "decision": {
+    "schema": "zyronix-connect-decision-v1",
+    "outcome": "denied",
+    "reasons": [
+     "model_mismatch"
+    ],
+    "network": "testnet",
+    "source": {
+     "mode": "fixture",
+     "evidence": "current_ledger_read",
+     "index": "not_used"
+    },
+    "contracts": {
+     "registry": "CDZHHEWEANPKDWQTBNL563RSU76YTSPRT4T3FTGWAVSKKMFYNHO2GGWL",
+     "issuer": "CC2TDTPAIZHC5LHAXKKKFFXZCKJKXHVNAL2QLYTOBXAKWPYHCFIIK4SI",
+     "verifier": "CCZK6UQB4XK72I6ZIVM7E5AFJR6FKJMB6FTJMXBI2RVFKYRMTUKSTCX7"
+    },
+    "policy": {
+     "id": "6f4646286ffaa1cb7b0f68172ef19c8aecfcb767ecfee82a5546303093925dfe",
+     "profile": "eeafdf716ec2fe1409ff7febb172dc31b85d1d3079c6ea7bde6e509e3ddb88ae",
+     "minimum": 12,
+     "max_age_ledgers": 10000
+    },
+    "request": {
+     "subject": "GBBZWGQE6MZEFTKGGPDEW6X2MJIGVKFHIPH2UILG26ZYIGXAB5LW2VMP",
+     "passport": "0df6a49ea415bb2bb8fe201ffbac6af63993956701405f1663ad5e180da7ebb2",
+     "inference_action": null
+    },
+    "credential": {
+     "status": "active",
+     "certificate": "7ce70429e4404dcd6e2879aae24f14857aad5d0ff5c5116ae59f963f5af3f0f4",
+     "issued_at": 4999100,
+     "expires_at": 5050000
+    },
+    "inference": {
+     "required": false,
+     "status": "not_required"
+    },
+    "observed": {
+     "from_ledger": 5000000,
+     "to_ledger": 5000000,
+     "ledger_closed_at": 1798243197,
+     "evaluated_at": 1798243200
+    },
+    "freshness": {
+     "max_age_seconds": 60,
+     "expires_at": 1798243257
+    },
+    "limitations": [
+     "Synthetic fixture data. No ledger was read.",
+     "Separate ledger reads are not one atomic snapshot. State can change after the observed ledger.",
+     "An application decision is not an on-chain acceptance and consumes no credential.",
+     "A passport covers a benchmark evaluation. It does not show which model the agent is running.",
+     "Development setup on Stellar Testnet. Circuits, contracts and this layer have had no independent review."
+    ],
+    "decision_id": "d14a539a9cace5b990db64d3b0793f0244f5ea87c753e1fa98afaa09b7fab720"
+   }
+  },
+  {
+   "id": "disabled-profile",
+   "title": "Verification profile disabled",
+   "request": {
+    "subject": "GBBZWGQE6MZEFTKGGPDEW6X2MJIGVKFHIPH2UILG26ZYIGXAB5LW2VMP",
+    "passport": "3bd1a76494b048198c6b538df9fb64421b4a1a44dfebc07c15bb3cd491cd13e5"
+   },
+   "decision": {
+    "schema": "zyronix-connect-decision-v1",
+    "outcome": "denied",
+    "reasons": [
+     "profile_disabled"
+    ],
+    "network": "testnet",
+    "source": {
+     "mode": "fixture",
+     "evidence": "current_ledger_read",
+     "index": "not_used"
+    },
+    "contracts": {
+     "registry": "CDZHHEWEANPKDWQTBNL563RSU76YTSPRT4T3FTGWAVSKKMFYNHO2GGWL",
+     "issuer": "CC2TDTPAIZHC5LHAXKKKFFXZCKJKXHVNAL2QLYTOBXAKWPYHCFIIK4SI",
+     "verifier": "CCZK6UQB4XK72I6ZIVM7E5AFJR6FKJMB6FTJMXBI2RVFKYRMTUKSTCX7"
+    },
+    "policy": {
+     "id": "6f4646286ffaa1cb7b0f68172ef19c8aecfcb767ecfee82a5546303093925dfe",
+     "profile": "eeafdf716ec2fe1409ff7febb172dc31b85d1d3079c6ea7bde6e509e3ddb88ae",
+     "minimum": 12,
+     "max_age_ledgers": 10000
+    },
+    "request": {
+     "subject": "GBBZWGQE6MZEFTKGGPDEW6X2MJIGVKFHIPH2UILG26ZYIGXAB5LW2VMP",
+     "passport": "3bd1a76494b048198c6b538df9fb64421b4a1a44dfebc07c15bb3cd491cd13e5",
+     "inference_action": null
+    },
+    "credential": {
+     "status": "active",
+     "certificate": "45d014e3de67d273df07d807b8e5dee06b4663403c2b70f5ea876526c03b39c1",
+     "issued_at": 4999100,
+     "expires_at": 5050000
+    },
+    "inference": {
+     "required": false,
+     "status": "not_required"
+    },
+    "observed": {
+     "from_ledger": 5000000,
+     "to_ledger": 5000000,
+     "ledger_closed_at": 1798243197,
+     "evaluated_at": 1798243200
+    },
+    "freshness": {
+     "max_age_seconds": 60,
+     "expires_at": 1798243257
+    },
+    "limitations": [
+     "Synthetic fixture data. No ledger was read.",
+     "Separate ledger reads are not one atomic snapshot. State can change after the observed ledger.",
+     "An application decision is not an on-chain acceptance and consumes no credential.",
+     "A passport covers a benchmark evaluation. It does not show which model the agent is running.",
+     "Development setup on Stellar Testnet. Circuits, contracts and this layer have had no independent review."
+    ],
+    "decision_id": "9062a400277f358c3eb5fa8614f21183fc42b80b97279591f698c3013b2ce8d8"
+   }
+  },
+  {
+   "id": "outage",
+   "title": "Ledger RPC unavailable",
+   "request": {
+    "subject": "GBBZWGQE6MZEFTKGGPDEW6X2MJIGVKFHIPH2UILG26ZYIGXAB5LW2VMP",
+    "passport": "3bd1a76494b048198c6b538df9fb64421b4a1a44dfebc07c15bb3cd491cd13e5"
+   },
+   "decision": {
+    "schema": "zyronix-connect-decision-v1",
+    "outcome": "indeterminate",
+    "reasons": [
+     "dependency_unavailable"
+    ],
+    "network": "testnet",
+    "source": {
+     "mode": "fixture",
+     "evidence": "current_ledger_read",
+     "index": "not_used"
+    },
+    "contracts": {
+     "registry": "CDZHHEWEANPKDWQTBNL563RSU76YTSPRT4T3FTGWAVSKKMFYNHO2GGWL",
+     "issuer": "CC2TDTPAIZHC5LHAXKKKFFXZCKJKXHVNAL2QLYTOBXAKWPYHCFIIK4SI",
+     "verifier": "CCZK6UQB4XK72I6ZIVM7E5AFJR6FKJMB6FTJMXBI2RVFKYRMTUKSTCX7"
+    },
+    "policy": {
+     "id": "6f4646286ffaa1cb7b0f68172ef19c8aecfcb767ecfee82a5546303093925dfe",
+     "profile": "eeafdf716ec2fe1409ff7febb172dc31b85d1d3079c6ea7bde6e509e3ddb88ae",
+     "minimum": 12,
+     "max_age_ledgers": 10000
+    },
+    "request": {
+     "subject": "GBBZWGQE6MZEFTKGGPDEW6X2MJIGVKFHIPH2UILG26ZYIGXAB5LW2VMP",
+     "passport": "3bd1a76494b048198c6b538df9fb64421b4a1a44dfebc07c15bb3cd491cd13e5",
+     "inference_action": null
+    },
+    "credential": {
+     "status": "active",
+     "certificate": "45d014e3de67d273df07d807b8e5dee06b4663403c2b70f5ea876526c03b39c1",
+     "issued_at": 4999100,
+     "expires_at": 5050000
+    },
+    "inference": {
+     "required": false,
+     "status": "not_required"
+    },
+    "observed": {
+     "from_ledger": 5000000,
+     "to_ledger": 5000000,
+     "ledger_closed_at": 1798243197,
+     "evaluated_at": 1798243200
+    },
+    "freshness": {
+     "max_age_seconds": 60,
+     "expires_at": 1798243257
+    },
+    "limitations": [
+     "Synthetic fixture data. No ledger was read.",
+     "Separate ledger reads are not one atomic snapshot. State can change after the observed ledger.",
+     "An application decision is not an on-chain acceptance and consumes no credential.",
+     "A passport covers a benchmark evaluation. It does not show which model the agent is running.",
+     "Development setup on Stellar Testnet. Circuits, contracts and this layer have had no independent review."
+    ],
+    "decision_id": "a45fc9ecf92d09c09951d6e7a17bd34881c5583ee6e28b2c593a53a39cec914b"
+   }
+  },
+  {
+   "id": "conflict",
+   "title": "Sources contradict each other",
+   "request": {
+    "subject": "GBBZWGQE6MZEFTKGGPDEW6X2MJIGVKFHIPH2UILG26ZYIGXAB5LW2VMP",
+    "passport": "f48665304231ccc998427a93ac1677d7f4cbf9c4e1f381105452c61aba341914"
+   },
+   "decision": {
+    "schema": "zyronix-connect-decision-v1",
+    "outcome": "indeterminate",
+    "reasons": [
+     "certificate_revoked",
+     "conflicting_results"
+    ],
+    "network": "testnet",
+    "source": {
+     "mode": "fixture",
+     "evidence": "current_ledger_read",
+     "index": "not_used"
+    },
+    "contracts": {
+     "registry": "CDZHHEWEANPKDWQTBNL563RSU76YTSPRT4T3FTGWAVSKKMFYNHO2GGWL",
+     "issuer": "CC2TDTPAIZHC5LHAXKKKFFXZCKJKXHVNAL2QLYTOBXAKWPYHCFIIK4SI",
+     "verifier": "CCZK6UQB4XK72I6ZIVM7E5AFJR6FKJMB6FTJMXBI2RVFKYRMTUKSTCX7"
+    },
+    "policy": {
+     "id": "6f4646286ffaa1cb7b0f68172ef19c8aecfcb767ecfee82a5546303093925dfe",
+     "profile": "eeafdf716ec2fe1409ff7febb172dc31b85d1d3079c6ea7bde6e509e3ddb88ae",
+     "minimum": 12,
+     "max_age_ledgers": 10000
+    },
+    "request": {
+     "subject": "GBBZWGQE6MZEFTKGGPDEW6X2MJIGVKFHIPH2UILG26ZYIGXAB5LW2VMP",
+     "passport": "f48665304231ccc998427a93ac1677d7f4cbf9c4e1f381105452c61aba341914",
+     "inference_action": null
+    },
+    "credential": {
+     "status": "revoked",
+     "certificate": "3a62d421ce74c6fd051302764eee5e77ae410c37643df5f8495d5b5429d6e16e",
+     "issued_at": 4999100,
+     "expires_at": 5050000
+    },
+    "inference": {
+     "required": false,
+     "status": "not_required"
+    },
+    "observed": {
+     "from_ledger": 5000000,
+     "to_ledger": 5000000,
+     "ledger_closed_at": 1798243197,
+     "evaluated_at": 1798243200
+    },
+    "freshness": {
+     "max_age_seconds": 60,
+     "expires_at": 1798243257
+    },
+    "limitations": [
+     "Synthetic fixture data. No ledger was read.",
+     "Separate ledger reads are not one atomic snapshot. State can change after the observed ledger.",
+     "An application decision is not an on-chain acceptance and consumes no credential.",
+     "A passport covers a benchmark evaluation. It does not show which model the agent is running.",
+     "Development setup on Stellar Testnet. Circuits, contracts and this layer have had no independent review."
+    ],
+    "decision_id": "5c63ee00625bdcb27f124bb7435539d4b5ff7f2b443829a4185d5a50e615f0d6"
+   }
+  }
+ ]
+}
