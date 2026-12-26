@@ -9,5 +9,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["sdk/typescript/src/**/*.ts", "cli/**/*.ts", "explorer/**/*.ts"]
+  "include": ["sdk/typescript/src/**/*.ts", "cli/**/*.ts", "explorer/**/*.ts", "packages/**/*.ts", "examples/**/*.ts"]
 }
