@@ -14,13 +14,21 @@
     "explorer:build": "node explorer/build.mjs",
     "site:build": "node apps/website/build.mjs && node explorer/build.mjs dist/site/explorer",
     "site": "npm run site:build && python3 -m http.server 3001 --bind 127.0.0.1 --directory dist/site",
-    "test:browser": "node --test apps/website/passport-handoff.test.mjs && node explorer/reviews-smoke.mjs && node apps/website/browser-smoke.mjs && node apps/website/browser-proof-smoke.mjs && node apps/website/studio-workflows-smoke.mjs && node apps/website/studio-challenges-smoke.mjs && node apps/website/studio-accessibility-smoke.mjs"
+    "test:browser": "node --test apps/website/passport-handoff.test.mjs && node explorer/reviews-smoke.mjs && node apps/website/browser-smoke.mjs && node apps/website/browser-proof-smoke.mjs && node apps/website/studio-workflows-smoke.mjs && node apps/website/studio-challenges-smoke.mjs && node apps/website/connect-smoke.mjs && node apps/website/studio-accessibility-smoke.mjs",
+    "test:connect": "npm run build && node --test packages/connect/test/*.test.mjs packages/mcp-server/test/*.test.mjs examples/zyronix-connect-starter/test/*.test.mjs examples/ai-review-gate/test/*.test.mjs",
+    "conformance": "node dist/packages/connect/src/conformance-cli.js",
+    "mcp": "node dist/packages/mcp-server/src/main.js",
+    "connect:demo": "node dist/examples/zyronix-connect-starter/src/main.js offline",
+    "review-gate:demo": "node dist/examples/ai-review-gate/src/main.js demo"
   },
   "dependencies": {
+    "@modelcontextprotocol/server": "2.5.0",
     "@stellar/freighter-api": "6.0.1",
-    "@stellar/stellar-sdk": "17.5.0"
+    "@stellar/stellar-sdk": "17.5.0",
+    "zod": "4.6.7"
   },
   "devDependencies": {
+    "@modelcontextprotocol/client": "2.5.0",
     "@types/node": "24.10.1",
     "axe-core": "4.11.1",
     "esbuild": "0.27.2",

@@ -1,4 +1,18 @@
-# Development status — December 25, 2026
+# Development status — December 26, 2026
+
+## December 26 — Zyronix Connect
+
+[Zyronix Connect](connect/README.md) adds a read-only integration layer: pinned
+decisions, an [MCP server](connect/mcp-tools.md), a [starter](connect/quickstart.md),
+a [review gate](connect/review-gate.md) and a [conformance suite](connect/conformance.md).
+Automated tests use a synthetic ledger. A manual live check read the
+[published review deployment](verified-review-testnet.md) on Testnet at ledgers
+6,455,766 to 6,455,777: all five code hashes and every binding matched, and the
+evaluation was `denied` because the passport is revoked and expired, the
+certificate is too old and the profile is disabled.
+
+Nothing was signed, submitted or deployed. No outside developer has integrated
+it yet, and it has had no independent review.
 
 ## December 25 — Administrator recovery and storage renewal
 

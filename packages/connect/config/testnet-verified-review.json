@@ -1,0 +1,45 @@
+{
+  "schema": "zyronix-connect-config-v1",
+  "name": "testnet-verified-review",
+  "network": "testnet",
+  "source": "GDQAC7ODFBBO3IZKO2JHOSX276UGKDCQC47O2YUPOHICYXGDKFNUEQJV",
+  "issuer": {
+    "address": "CBTYNCRRNCSZTGXTVXG2OWFQ4WKLRFTMQVPRHMADD4V6GVCAZI72OCM6",
+    "wasm": "6dfd6997aa96913cab19718fec4c0c3a44df8b3290e9dc62811d06c0ae368650"
+  },
+  "registry": {
+    "address": "CBP2GBGF5WX5C775LSJLYVNM2IMHT3E5QNMTGG72N2KMCOXEM336V5TI",
+    "wasm": "cf17a6b109d6123ce9031f10315cd90deb78c8c9ad083e1874a485fd0c64ff7b"
+  },
+  "policy": {
+    "id": "63bc49cc034bec5e2d1c43dda5ba63260726059ab7847d7edd7b196b5be7b3eb",
+    "profile": "13cf7ce9bf352b55d6349988a59f70671f432866c39876233a0fa77782e76a3f",
+    "relation": "atlas16-bls12-381-threshold-v1",
+    "minimum": 12,
+    "max_age_ledgers": 5000
+  },
+  "expect": {
+    "controller": "GAFR5LEOO7D7YSDTONZFDMXBIAQXOA6A4HXQEDBLL2MF4Q5HBKDTTCXW",
+    "model": "58b7c5e9e65ccead34de6ade95305dd9fc1797a002e3e754ceb84d5dbe5e4814",
+    "benchmark": "599b7f263623cec7ccf9e008d84b6a779e506caf936bedb4a53b50d09c9ce558"
+  },
+  "freshness": {
+    "max_age_seconds": 60,
+    "max_ledger_spread": 20
+  },
+  "delegation": {
+    "address": "CATUJWHSC4CTAW2WRKEBXNPM25XNDXPV7WNOVL4SFQMC2PBPRMFCPKZY",
+    "wasm": "3ff9da22138b8055d11a96910ccc7592c446089187dc050e717a7161014b01c8"
+  },
+  "inference": {
+    "address": "CCDBSKVJ2PKSNS3ZNP2ZHVCYLO3FSAZKUKWJYUUPRSFEM6WWJT74QWBS",
+    "wasm": "1876bc7e15babae7eb4a016ff53420f66f3bc5da7c8404da6ea14f7109f9a01b",
+    "profile": "eefc7284de0639297344098d0d99f0b829beb1bbd2ea5d495b73031b08f67f02",
+    "key_digest": "37b6db3d0be82537161862c81ed6668ad50a93f78a70783f46de752898a20caf",
+    "model": "6011a2e6e96a8f837b7a76904ea726e35ab80d0bcee635087729667c2f991b24"
+  },
+  "application": {
+    "address": "CC54OE4MXV2IOYGCTOROC5JYU7FIO25HYFBPLZMBHZGHVWGV5CL7KUY4",
+    "wasm": "018240a32eb7d9ea021fddac2876ae77cb35a8acc6b6360c31d260ffbf8fe28b"
+  }
+}

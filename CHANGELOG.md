@@ -1,5 +1,18 @@
 # Changelog
 
+## Zyronix Connect
+
+- Added [Zyronix Connect](docs/connect/README.md), a read-only integration layer
+  over the existing clients: structured `allowed`, `denied` and `indeterminate`
+  decisions, a [Model Context Protocol server](docs/connect/mcp-tools.md) with
+  twelve read-only tools, a [starter](docs/connect/quickstart.md), a
+  [reference review gate](docs/connect/review-gate.md) and a
+  [conformance suite](docs/connect/conformance.md). The workspace has a new
+  `/#connect` view.
+- Added pinned dependencies `@modelcontextprotocol/server` 2.5.0 and `zod`
+  4.6.7. No contract, circuit or wire format changed. The layer is experimental,
+  limited to Testnet and not independently reviewed.
+
 ## Portable public review evidence capsule
 
 - Added a dependency-free [evidence capsule](tools/evidence/README.md) for the

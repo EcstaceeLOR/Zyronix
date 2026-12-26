@@ -7,7 +7,7 @@ import {
   syntheticRegistry, syntheticRound, syntheticWallet,
 } from './synthetic-testnet.mjs';
 
-const views = ['overview', 'studio', 'verify', 'registry', 'dashboard', 'core-v2', 'challenges', 'artifacts',
+const views = ['overview', 'studio', 'verify', 'registry', 'dashboard', 'core-v2', 'challenges', 'artifacts', 'connect',
   'passports', 'delegation', 'history', 'account', 'privacy'];
 const axeSource = await readFile(new URL(import.meta.resolve('axe-core')), 'utf8');
 await mkdir('dist/browser-review/downloads', { recursive: true });
@@ -90,7 +90,7 @@ async function keyboard() {
   assert.equal((await focused(page)).id, 'proof-status');
   assert.deepEqual(context.pageErrors, []);
   await context.close();
-  console.log('PASS keyboard: twelve workspace routes move focus to their heading with a visible indicator; ' +
+  console.log('PASS keyboard: thirteen workspace routes move focus to their heading with a visible indicator; ' +
     'sample, download and re-import work by keyboard.');
 }
 
@@ -185,7 +185,7 @@ async function labelsContrastReflow() {
   await audit(page, 'RPC failure');
   assert.deepEqual(context.pageErrors, []);
   await context.close();
-  console.log('PASS axe and reflow: labelled controls on thirteen views; no automated WCAG A/AA violations (including ' +
+  console.log('PASS axe and reflow: labelled controls on fourteen views; no automated WCAG A/AA violations (including ' +
     'contrast) at 390/1280 px and no overflow at 320/390/768/1280 px for views and proof, review and error states.');
 }
 

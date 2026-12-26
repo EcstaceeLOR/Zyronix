@@ -17,6 +17,7 @@ A guide for model developers, protocol engineers, Stellar integrators, contribut
 | [Testnet deployment](testnet.md) | Operators | Reproduce demo, read certificate, SDKs |
 | [Storage maintenance](storage-maintenance.md) | Operators | TTL inspection and restoration planning |
 | [Core V2 integration](core-v2-integration.md) | Stellar and SDK integrators | BLS12-381 proofs, public inputs, historical Testnet certificate, pinned policy gate, evidence labels |
+| [Zyronix Connect](connect/README.md) | Application and AI agent developers | MCP server, starter, decisions, reference application and conformance |
 | [Atlas16 threshold circuit](atlas.md) | Cryptography and ML developers | Experimental sixteen-row private-score proof |
 | [Scaling and research](scaling.md) | Researchers | Proposed next circuits, metrics and agent capabilities |
 | [Roadmap](../ROADMAP.md) | Contributors | Milestones and acceptance gates |
@@ -32,6 +33,7 @@ A guide for model developers, protocol engineers, Stellar integrators, contribut
 - [Core V2 key provenance, reviewer attestations and admission governance](core-v2-provenance.md)
 - [Independent gnark vectors and WASM budgets](interop.md)
 - [Administrator rotation and policy versions](governance.md)
+- [Zyronix Connect threat model](security/connect-threat-model.md)
 - [Current threat model](security/threat-model.md) and [competitive landscape](research/COMPETITIVE_LANDSCAPE.md)
 - [History indexer and API](../services/indexer/README.md)
 - [Website](../apps/website/README.md)

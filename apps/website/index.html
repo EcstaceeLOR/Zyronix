@@ -26,7 +26,7 @@
   </header>
   <nav class="shell workspace-nav" aria-label="Workspace tools">
     <a href="#studio">Proof Studio</a><a href="#verify">Verify</a><a href="#registry">Registry</a>
-    <a href="#dashboard">Dashboard</a><a href="#core-v2">Core V2</a><a href="#challenges">Challenges</a><a href="#artifacts">Artifacts</a>
+    <a href="#dashboard">Dashboard</a><a href="#core-v2">Core V2</a><a href="#challenges">Challenges</a><a href="#artifacts">Artifacts</a><a href="#connect">Connect</a>
     <a href="#passports">Passports</a><a href="#delegation">Delegation</a><a href="#history">History</a><a href="#account">Account</a><a href="#privacy">Privacy</a>
   </nav>
   <main id="main" class="shell" tabindex="-1">
@@ -219,6 +219,67 @@
           </div>
           <a id="challenge-form-link" target="_blank" rel="noopener noreferrer" hidden>Inspect transaction on Stellar Expert</a>
           <a href="https://github.com/Zyronix-protocol/Zyronix/blob/main/docs/challenges-v2.md">Challenge protocol and limits</a>
+        </div>
+      </div>
+    </section>
+    <section id="connect" class="view" aria-labelledby="connect-title" hidden>
+      <div class="pagehead"><h1 id="connect-title">Zyronix Connect</h1><p>Let an application or AI agent check Zyronix evidence before it acts. Read-only, experimental and Stellar Testnet only.</p></div>
+      <div class="studio-grid">
+        <div class="panel form-stack"><h2>Run the MCP server</h2>
+          <p>Gives an AI agent twelve read-only tools over standard input and output. It holds no key and cannot sign or submit.</p>
+          <pre tabindex="0" role="region" aria-label="Commands to run the MCP server"><code>npm ci --ignore-scripts
+npm run build
+node dist/packages/mcp-server/src/main.js --mode fixture</code></pre>
+          <p>Use <code>--mode testnet</code> for live reads. The operator pins the contracts; an agent cannot change them.</p>
+          <a class="demo-link" href="https://github.com/Zyronix-protocol/Zyronix/blob/main/docs/connect/mcp-tools.md">Setup and tool reference</a></div>
+        <div class="panel form-stack"><h2>Guard an operation</h2>
+          <p>The starter runs your function only for a fresh, matching <code>allowed</code> decision.</p>
+          <pre tabindex="0" role="region" aria-label="TypeScript example"><code>const gate = new ZyronixGate(settings);
+const { decision, performed } = await gate.guard(
+  { subject, passport },
+  () =&gt; publishReview(),
+);</code></pre>
+          <p>Try it offline with <code>npm run connect:demo</code>.</p>
+          <a class="demo-link" href="https://github.com/Zyronix-protocol/Zyronix/blob/main/docs/connect/quickstart.md">Five-minute quickstart</a></div>
+      </div>
+      <div class="studio-grid">
+        <form id="connect-form" class="panel form-stack" autocomplete="off" spellcheck="false">
+          <h2>Inspect a decision</h2>
+          <label>Source<select name="mode"><option value="fixture">Recorded fixture · synthetic, no network</option><option value="testnet">Live Stellar Testnet · read-only</option></select></label>
+          <label data-connect-mode="fixture">Scenario<select name="scenario"></select></label>
+          <div class="form-stack" data-connect-mode="testnet" hidden>
+            <p>Reads the published review deployment, which was revoked and disabled on purpose. Your input goes to the public Testnet RPC.</p>
+            <label>Agent subject<input name="subject" required maxlength="56"></label>
+            <label>Passport ID<input name="passport" required maxlength="64"></label>
+          </div>
+          <button id="connect-run" class="button primary" type="submit">Show decision</button>
+        </form>
+        <div class="panel output form-stack"><h2>Decision</h2>
+          <p id="connect-status" role="status" tabindex="-1" class="status">Choose a source, then show a decision.</p>
+          <dl id="connect-facts" class="facts" hidden></dl>
+          <ul id="connect-reasons" class="reasons" aria-label="Reasons" hidden></ul>
+        </div>
+      </div>
+      <div class="studio-grid">
+        <form id="connect-evidence" class="panel form-stack" autocomplete="off" spellcheck="false">
+          <h2>Check an evidence file</h2>
+          <p>Compares a file with a SHA-256 you obtained elsewhere. The file stays in this browser. A match shows the bytes are unaltered. It does not verify a proof, a ledger or permission.</p>
+          <label>Evidence file<input name="file" type="file" required></label>
+          <label>Expected SHA-256<input name="digest" required maxlength="64"></label>
+          <button class="button" type="submit">Compare file</button>
+          <p id="connect-evidence-status" role="status" class="status"></p>
+        </form>
+        <div class="panel form-stack"><h2>What the outcomes mean</h2>
+          <dl class="facts">
+            <div><dt>Allowed</dt><dd>The pinned contracts evaluated the policy as satisfied in a live read moments ago. It expires quickly.</dd></div>
+            <div><dt>Denied</dt><dd>The ledger gave a definite reason to refuse, such as a revoked passport.</dd></div>
+            <div><dt>Indeterminate</dt><dd>Something could not be established. Treat it as a refusal.</dd></div>
+          </dl>
+          <p>A historical receipt or a valid proof never becomes permission by itself.</p>
+          <a class="demo-link" href="https://github.com/Zyronix-protocol/Zyronix/blob/main/docs/connect/decisions.md">Decision format and reason codes</a>
+          <a class="demo-link" href="https://github.com/Zyronix-protocol/Zyronix/blob/main/docs/security/connect-threat-model.md">Trust boundaries and threat model</a>
+          <a class="demo-link" href="https://github.com/Zyronix-protocol/Zyronix/blob/main/docs/connect/review-gate.md">Reference application</a>
+          <a class="demo-link" href="https://github.com/Zyronix-protocol/Zyronix/blob/main/docs/verified-review-testnet.md">Testnet evidence</a>
         </div>
       </div>
     </section>

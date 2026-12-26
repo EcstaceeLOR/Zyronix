@@ -53,6 +53,15 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm test
+      - name: Zyronix Connect library, MCP server, starter and review gate
+        run: npm run test:connect
+      - name: Zyronix Connect conformance reports
+        run: |
+          python3 tools/evidence/evidence_capsule.py build > "$RUNNER_TEMP/capsule.json"
+          npm run conformance -- --capsule "$RUNNER_TEMP/capsule.json" --report "$RUNNER_TEMP/connect.json"
+          npm run conformance -- --adapter examples/ai-review-gate/conformance-adapter.mjs --capsule "$RUNNER_TEMP/capsule.json" --report "$RUNNER_TEMP/review-gate.json"
+          npm run connect:demo > /dev/null
+          npm run review-gate:demo
       - name: Multi-signature administrator receipt checker
         run: node --test experiments/bls12-381/validate-multisig-admin.test.mjs
       - name: Isolated ML-DSA provenance research tests

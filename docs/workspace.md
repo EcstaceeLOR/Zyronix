@@ -1,6 +1,6 @@
 # Zyronix developer workspace
 
-The browser workspace contains thirteen routes: overview, studio, verify, registry, dashboard, core-v2, challenges, artifacts, passports, delegation, history, account and privacy. The [challenges view](challenges-v2.md#studio) prepares experimental Core V2 round transitions on Testnet. The existing reference proof/signing workflow is preserved. The dashboard explicitly distinguishes recorded receipt data from live RPC reads and does not evaluate policy. A Freighter account selection is memory-only wallet access, not a login session or authorization.
+The browser workspace contains fourteen routes: overview, studio, verify, registry, dashboard, core-v2, challenges, artifacts, connect, passports, delegation, history, account and privacy. The [challenges view](challenges-v2.md#studio) prepares experimental Core V2 round transitions on Testnet. The existing reference proof/signing workflow is preserved. The dashboard explicitly distinguishes recorded receipt data from live RPC reads and does not evaluate policy. A Freighter account selection is memory-only wallet access, not a login session or authorization.
 
 ## Run
 

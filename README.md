@@ -19,6 +19,18 @@ This is infrastructure, not a token, wallet, payment application, AI chatbot, or
 
 **Maturity:** experimental reference implementation, tested locally and demonstrated on Stellar Testnet. No independent audit or production readiness claim. The reference circuit evaluates four rows of a two-feature unsigned integer binary classifier. Broader AI workloads require additional circuits and reviewed profiles.
 
+## Connect an application or AI agent
+
+[Zyronix Connect](docs/connect/README.md) lets your service or an AI agent check pinned evidence before acting. It is read-only, experimental and Testnet only.
+
+```sh
+npm ci --ignore-scripts && npm run build
+npm run connect:demo        # offline decisions on synthetic data
+npm run review-gate:demo    # a service that accepts, refuses and holds requests
+```
+
+Start with the [five-minute quickstart](docs/connect/quickstart.md) or the [MCP server](docs/connect/mcp-tools.md).
+
 ## Reproduce a verified review
 
 1. Use the [Horizon SDK and CLI](docs/horizon-sdk.md) to check request bytes and proof vectors.
@@ -190,6 +202,7 @@ Use the repository's pinned toolchain and lockfiles; the independent verifier's 
 | [examples/ml](examples/ml) | Synthetic public training/model/benchmark examples |
 | [sdk/typescript](sdk/typescript) | RPC reads and transaction builders |
 | [sdk/python](sdk/python) | Python SDK and tests |
+| [packages](packages) | Zyronix Connect library and read-only MCP server |
 | [cli](cli) | Developer command line |
 | [services/indexer](services/indexer) | Durable event history and read-only API |
 | [scripts](scripts) | Reproducible demos, storage operations and smoke tests |
