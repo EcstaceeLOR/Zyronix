@@ -1,4 +1,4 @@
-# Capability evidence — December 24, 2026
+# Capability evidence — December 26, 2026
 
 These stages are separate claims. A separately implemented mathematical verifier
 does not establish trusted setup integrity or constitute an independent audit.
@@ -24,6 +24,8 @@ Historical receipts do not establish current live authorization.
 | [Horizon4 signed inference](../horizon-signed.md) | Off-chain prover, verifier and local decisions | Signed ranges, altered sums, relation confusion, replay | Not applicable | Pairing in py_ecc; commitments and evidence recomputed separately | None; no contract accepts it | None | None |
 | Core V2 clients and [CLI](../core-v2-cli.md) | Rust, TypeScript, Python; unsigned transactions | [Shared wire vectors](../bls-sdk.md#shared-wire-vectors) in all three | v1 WASM hash unchanged | Not applicable | Live reads and simulations only | None | None |
 | Nexus authentication / tenancy | Local API and Agent Studio | 14 real HTTP/migration tests; recorded browser flow | Not applicable | Ed25519 message signatures | Not applicable | None | None |
+| [Zyronix Connect](../connect/README.md) library and MCP server | Read-only, twelve tools | MCP protocol, security and conformance tests on a synthetic ledger | Not applicable | Native pairing check by simulation only | Live reads only; nothing submitted | None | None |
+| [AI review gate](../connect/review-gate.md) | Local reference application | Replay, concurrency, crash and outage tests | Not applicable | Not applicable | None; application decisions only | None | None |
 | Python delegation | Yes | 33 SDK tests total | Cross-language existing fixture | Upstream certificate proofs only | None for delegation | None | None |
 | Delegation event discovery | Single-contract SQLite profile and read-only API | 57 indexer tests; eight-event live backfill | Not applicable | Not applicable | Indexes historical signed Testnet events | None | None |
 | Multi-contract event discovery | Isolated database coordinator and read-only unified events/status API | 75 indexer tests, including restart and partial failure | Not applicable | Not applicable | Eight Horizon events | None | None |

@@ -1,5 +1,11 @@
 # Zyronix roadmap
 
+December 26 — [Zyronix Connect](docs/connect/README.md) lets applications and AI
+agents check pinned Testnet evidence through a read-only MCP server and a
+reference application. Next gates are an integration by an outside developer,
+independent review and one-time acceptance through the
+[verified review contract](docs/verified-review.md).
+
 December 24 — A [signed composite review](docs/verified-review-testnet.md) is
 recorded on Testnet with fresh credentials, an atomic acceptance, a failed
 transaction that rolled back, and indexed events. Real wallet extension
