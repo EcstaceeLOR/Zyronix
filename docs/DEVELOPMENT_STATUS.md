@@ -1,4 +1,13 @@
-# Development status — December 26, 2026
+# Development status — December 27, 2026
+
+## December 27 — Product workspace transition
+
+The public home now presents evaluation, certificate verification, agent identity
+and developer integration as tasks rather than a flat tool catalogue. The workspace
+dashboard provides task entry points, with grouped navigation and an expandable
+Protocol tools section. All existing route IDs, trust checks and signing controls
+remain. This is a navigation and presentation change, not a deployed authenticated
+project-management service. See [product direction](../PRODUCT.md#product-direction-from-infrastructure-to-usable-verification).
 
 ## December 26 — Zyronix Connect
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## Product navigation and workspace transition
+
+- Reorganized the public homepage around supported user journeys and historical
+  evidence, with a distinct dashboard entry and grouped workspace navigation.
+  Preserved all fourteen routes, signing controls and experimental boundaries.
+  Documented the guided evaluation-to-certificate product direction in
+  [PRODUCT.md](PRODUCT.md). Persistent project management remains a target.
+
 ## Zyronix Connect
 
 - Added [Zyronix Connect](docs/connect/README.md), a read-only integration layer

@@ -73,6 +73,10 @@ function clearFacts(id) {
 
 function show(view, focus = false) {
   for (const id of views) el(id).hidden = id !== view;
+  const inWorkspace = view !== "overview";
+  document.body.dataset.surface = inWorkspace ? "workspace" : "public";
+  el("workspace-navigation").hidden = !inWorkspace;
+  if (["core-v2", "challenges", "artifacts"].includes(view)) el("protocol-tools").open = true;
   for (const link of document.querySelectorAll("#home-link, .workspace-nav a")) {
     if (link.hash === `#${view}`) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");

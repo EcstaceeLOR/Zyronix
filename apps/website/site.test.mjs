@@ -6,7 +6,7 @@ import { inspectChallengeReceipt } from "./challenge-evidence.mjs";
 const html = await readFile(new URL("index.html", import.meta.url), "utf8");
 const css = await readFile(new URL("styles.css", import.meta.url), "utf8");
 
-test("workspace navigation has thirteen unique, directly linked views", () => {
+test("workspace navigation preserves fourteen uniquely identified, directly linked views", () => {
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
   assert.equal(new Set(ids).size, ids.length);
   for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(id), id);
@@ -118,4 +118,18 @@ test("challenge receipt refuses malformed scope, inconsistent binding and invali
     const altered = structuredClone(challengeReceipt); mutate(altered);
     assert.throws(() => inspectChallengeReceipt(altered), /inconsistent or unsupported/);
   }
+});
+
+test("product entry separates public landing from task-oriented workspace", () => {
+  assert.match(html, /<body data-surface="public">/);
+  assert.match(html, /id="workspace-navigation" hidden/);
+  assert.match(html, /id="workspace-link"[^>]*href="#dashboard"/);
+  assert.match(html, /<details class="nav-group" id="protocol-tools">/);
+  assert.match(html, /Historical certificate, deliberately revoked/);
+  assert.match(html, /Current authority<\/dt><dd>Not established/);
+  for (const link of ["studio", "verify", "passports", "connect"]) {
+    assert.match(html, new RegExp('href="#' + link + '" class="product-path"'));
+  }
+  assert.match(css, /body\[data-surface="workspace"\]/);
+  assert.match(css, /body\[data-surface="public"\]/);
 });

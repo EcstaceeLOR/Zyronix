@@ -1,5 +1,12 @@
 # Zyronix roadmap
 
+December 27 — Product workspace transition: a distinct public homepage and task-oriented
+workspace with grouped integration and protocol tools. The next product slice is a
+guided, supported evaluation-to-certificate workflow with project context and explicit
+local proof and signing review. Persistent project/model management and reviewed
+Nexus-backed workspace deployment are targets. Keep Connect hardening, release
+reproducibility and independent review as release gates.
+
 December 26 — [Zyronix Connect](docs/connect/README.md) lets applications and AI
 agents check pinned Testnet evidence through a read-only MCP server and a
 reference application. Next gates are an integration by an outside developer,

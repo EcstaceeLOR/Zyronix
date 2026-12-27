@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Prove AI evaluation results locally and verify certificates on Stellar Testnet.">
-  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Prove supported AI evaluation claims privately, verify evidence on Stellar and integrate programmable trust.">
+  <meta name="theme-color" content="#080d17">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://soroban-testnet.stellar.org; worker-src 'self'; script-src 'self' 'wasm-unsafe-eval'; base-uri 'none'; form-action 'none'">
-  <title>Zyronix | AI Verification Workspace</title>
+  <title>Zyronix | The Verification Layer for Machine Intelligence</title>
   <link rel="icon" type="image/webp" href="./zyronix.webp">
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./site.js"></script>
 </head>
-<body>
+<body data-surface="public">
   <a class="skip" href="#main">Skip to content</a>
   <header class="shell topbar">
     <a class="brand" href="#overview"><img src="./zyronix.webp" width="36" height="36" alt="">Zyronix</a>
@@ -20,39 +20,69 @@
       <a id="home-link" href="#overview" aria-current="page">Home</a>
       <a href="./protocol/">Protocol</a><a href="./solutions/">Solutions</a>
       <a href="https://github.com/Zyronix-protocol/Zyronix/blob/main/docs/README.md">Docs</a>
-      <a id="workspace-link" href="#studio">Workspace</a>
+      <a id="workspace-link" class="workspace-entry" href="#dashboard">Open workspace</a>
     </nav>
     <span class="network"><span aria-hidden="true"></span> Stellar Testnet</span>
   </header>
-  <nav class="shell workspace-nav" aria-label="Workspace tools">
-    <a href="#studio">Proof Studio</a><a href="#verify">Verify</a><a href="#registry">Registry</a>
-    <a href="#dashboard">Dashboard</a><a href="#core-v2">Core V2</a><a href="#challenges">Challenges</a><a href="#artifacts">Artifacts</a><a href="#connect">Connect</a>
-    <a href="#passports">Passports</a><a href="#delegation">Delegation</a><a href="#history">History</a><a href="#account">Account</a><a href="#privacy">Privacy</a>
+  <nav class="shell workspace-nav" aria-label="Workspace tools" id="workspace-navigation" hidden>
+    <div class="workspace-heading"><strong>Workspace</strong><span>Experimental · Testnet</span></div>
+    <div class="nav-group">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#studio">Proof Studio</a>
+      <a href="#verify">Verify</a>
+      <a href="#passports">Passports</a>
+      <a href="#delegation">Delegation</a>
+      <a href="#connect">Connect</a>
+    </div>
+    <div class="nav-group"><p class="nav-label">Public evidence</p>
+      <a href="#registry">Registry</a>
+      <a href="#history">History</a>
+    </div>
+    <details class="nav-group" id="protocol-tools">
+      <summary>Protocol tools</summary>
+      <a href="#core-v2">Core V2</a>
+      <a href="#challenges">Challenges</a>
+      <a href="#artifacts">Artifacts</a>
+    </details>
+    <div class="nav-group"><p class="nav-label">Preferences</p>
+      <a href="#account">Account</a>
+      <a href="#privacy">Privacy</a>
+    </div>
   </nav>
   <main id="main" class="shell" tabindex="-1">
     <section id="overview" class="view" aria-labelledby="overview-title">
-      <div class="hero">
+      <div class="product-hero">
         <div class="hero-text">
+          <p class="product-kicker">The verification layer for machine intelligence</p>
           <h1 id="overview-title">Private intelligence.<br><em>Public proof.</em></h1>
-          <p>The trust infrastructure for autonomous intelligence. Prove a private AI evaluation and let Stellar applications enforce cryptographically verified capabilities.</p>
+          <p>Make supported AI evaluation claims independently verifiable without publishing private model parameters or benchmark rows. Prove locally, verify on Stellar, and let applications enforce trusted policies.</p>
           <div class="actions">
-            <a class="button primary" href="#studio" data-run-sample>Run a sample proof</a>
-            <a class="button" href="#verify">Verify a certificate</a><a class="button" href="#core-v2">Explore BLS Core V2</a>
+            <a class="button primary" href="#dashboard">Open workspace <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="#verify">Verify a certificate</a>
           </div>
+          <p class="product-scope">Experimental reference implementation · Stellar Testnet · Synthetic data only</p>
         </div>
-        <aside class="preview" aria-labelledby="preview-title">
-          <div class="preview-top"><img src="./zyronix.webp" width="38" height="38" alt=""><span>REFERENCE EVALUATION</span></div>
-          <h2 id="preview-title">Binary classifier</h2>
-          <div class="preview-score"><strong>4<small>/4</small></strong><span>correct<br>predictions</span></div>
-          <dl class="preview-meta"><div><dt>Proof system</dt><dd>Groth16</dd></div><div><dt>Verification</dt><dd>Soroban</dd></div></dl>
-          <a class="demo-link" href="#verify" data-open-certificate>Check the published certificate</a>
+        <aside class="evidence-preview" aria-labelledby="evidence-preview-title">
+          <div class="evidence-preview-top"><img src="./zyronix.webp" width="44" height="44" alt=""><div><span>Published Testnet evidence</span><h2 id="evidence-preview-title">Private evaluation</h2></div></div>
+          <div class="evidence-claim"><span>Proven minimum</span><strong>12 <small>/ 16</small></strong><p>Correct classifications; the exact score is not disclosed.</p></div>
+          <dl class="evidence-record"><div><dt>Relation</dt><dd>Atlas16 threshold</dd></div><div><dt>Proof</dt><dd>BLS12-381 Groth16</dd></div><div><dt>Network</dt><dd>Stellar Testnet</dd></div><div><dt>Current authority</dt><dd>Not established</dd></div></dl>
+          <p class="evidence-note">Historical certificate, deliberately revoked after the demonstration.</p>
+          <a class="evidence-link" href="#core-v2">Inspect the actual receipt <span aria-hidden="true">↗</span></a>
         </aside>
       </div>
-      <div class="workflow">
-        <a href="#studio"><h2>Proof Studio</h2><p>Run a synthetic sample or bring the files for a registered evaluation.</p><span>Open Studio</span></a>
-        <a href="#verify"><h2>Certificate verification</h2><p>Check the subject, current revocation status, and policy decision.</p><span>Open verifier</span></a>
-        <a href="#registry"><h2>On-chain registry</h2><p>Inspect the model, benchmark, profile, and policy behind a certificate.</p><span>Browse records</span></a>
-      </div>
+      <section class="product-section" aria-labelledby="use-zyronix-title">
+        <div class="section-heading"><h2 id="use-zyronix-title">What do you want to do?</h2></div>
+        <div class="product-paths">
+          <a href="#studio" class="product-path"><span class="path-symbol" aria-hidden="true">◇</span><h3>Evaluate a model</h3><p>Generate a supported evaluation proof locally and prepare a Testnet certificate.</p><span class="path-action">Open Proof Studio <span aria-hidden="true">↗</span></span></a>
+          <a href="#verify" class="product-path"><span class="path-symbol" aria-hidden="true">✓</span><h3>Verify evidence</h3><p>Check a certificate against the live registry and an independently pinned policy.</p><span class="path-action">Open verifier <span aria-hidden="true">↗</span></span></a>
+          <a href="#passports" class="product-path"><span class="path-symbol" aria-hidden="true">◎</span><h3>Establish agent identity</h3><p>Inspect subject-bound capability passports and scoped permissions.</p><span class="path-action">Inspect passports <span aria-hidden="true">↗</span></span></a>
+          <a href="#connect" class="product-path"><span class="path-symbol" aria-hidden="true">⌘</span><h3>Integrate verification</h3><p>Use the SDKs and read-only MCP tools to check evidence before an application acts.</p><span class="path-action">Explore Connect <span aria-hidden="true">↗</span></span></a>
+        </div>
+      </section>
+      <section class="product-section product-learn" aria-labelledby="try-zyronix-title">
+        <div><h2 id="try-zyronix-title">See the protocol work.</h2><p>Run a fresh synthetic proof in the browser with a development key. No wallet required.</p></div>
+        <div class="actions"><a class="button primary" href="#studio" data-run-sample>Run a sample proof</a><a class="button secondary" href="./protocol/">How verification works</a></div>
+      </section>
     </section>
     <section id="studio" class="view" aria-labelledby="studio-title" hidden>
       <div class="pagehead"><h1 id="studio-title">Proof Studio</h1><p>Generate and check Groth16 proofs in this browser. Use synthetic data for this Testnet experiment.</p></div>
@@ -147,12 +177,19 @@
       </div>
     </section>
     <section id="dashboard" class="view" aria-labelledby="dashboard-title" hidden>
-      <div class="pagehead"><h1 id="dashboard-title">Protocol dashboard</h1><p>Inspect the recorded deployment and current Stellar Testnet status. No estimates of users, proofs or TVL.</p></div>
+      <div class="pagehead"><h1 id="dashboard-title">Protocol dashboard</h1><p>Choose a verification workflow, then check the protocol evidence when you need it. No wallet is needed for read-only inspection.</p></div>
+      <div class="workspace-start">
+        <div class="start-card start-primary"><h2>Start a private evaluation</h2><p>Generate a local proof using a synthetic sample or supported evaluation files.</p><a class="button primary" href="#studio">Open Proof Studio <span aria-hidden="true">↗</span></a></div>
+        <div class="start-card"><h2>Verify an AI certificate</h2><p>Inspect a certificate, its subject and the current pinned policy.</p><a class="button" href="#verify">Open verifier</a></div>
+        <div class="start-link"><a href="#passports">Agent passports <span aria-hidden="true">→</span></a><p>Inspect credentials and identity bindings.</p></div>
+        <div class="start-link"><a href="#connect">Developer integrations <span aria-hidden="true">→</span></a><p>Use SDKs and MCP tools in your application.</p></div>
+      </div>
+      <div class="workspace-evidence-heading"><h2>Protocol evidence</h2><p>Recorded deployment and live network status are different sources.</p></div>
       <div class="studio-grid">
         <div class="panel form-stack"><h2>Reference deployment</h2><p>Recorded deployment information, not a live claim.</p><dl class="facts" id="dashboard-recorded" hidden></dl><button class="button primary" id="dashboard-refresh" type="button">Read live Testnet state</button></div>
         <div class="panel output"><h2>Live network status</h2><p id="dashboard-status" class="status" role="status" aria-live="polite">Not checked in this session.</p><dl id="dashboard-live" class="facts" hidden></dl><a href="#verify">Evaluate a certificate against a policy</a></div>
       </div>
-      <div class="workflow"><a href="#studio"><h2>Evaluate privately</h2><p>Generate a reference proof on your device.</p><span>Proof Studio</span></a><a href="#artifacts"><h2>Inspect proof packages</h2><p>Check supported encoding and relation semantics.</p><span>Artifact inspector</span></a><a href="#history"><h2>Discover history</h2><p>Inspect indexed events and coverage.</p><span>History</span></a></div>
+      
     </section>
     <section id="core-v2" class="view" aria-labelledby="core-v2-title" hidden>
       <div class="pagehead"><h1 id="core-v2-title">Core V2 · BLS12-381</h1><p>Explore the genuine Atlas16 proof and historical Stellar Testnet certification, downstream action and revocation. Experimental development setup; not a production trust root.</p></div>

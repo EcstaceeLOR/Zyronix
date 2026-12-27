@@ -1,5 +1,7 @@
 # Zyronix developer workspace
 
+The public landing page is separate from the task-oriented workspace. Open Workspace leads to the dashboard, with evaluation, verification, passports, delegation and integration entry points. Registry and history are grouped as public evidence; Core V2, challenges and artifacts are available in the collapsible Protocol tools group. Direct links remain supported and expand that group when necessary. Account and privacy remain preferences. The application has no invented usage counters or persistent project records.
+
 The browser workspace contains fourteen routes: overview, studio, verify, registry, dashboard, core-v2, challenges, artifacts, connect, passports, delegation, history, account and privacy. The [challenges view](challenges-v2.md#studio) prepares experimental Core V2 round transitions on Testnet. The existing reference proof/signing workflow is preserved. The dashboard explicitly distinguishes recorded receipt data from live RPC reads and does not evaluate policy. A Freighter account selection is memory-only wallet access, not a login session or authorization.
 
 ## Run

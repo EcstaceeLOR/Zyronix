@@ -191,3 +191,123 @@ input::file-selector-button { color: var(--text); background: #262933; border: 1
 }
 @media (max-width: 920px) { .challenge-timeline { grid-template-columns: repeat(3,minmax(0,1fr)); } }
 @media (max-width: 680px) { .challenge-timeline, .challenge-facts { grid-template-columns: minmax(0,1fr); } }
+
+/* Product surface: an editorial public site and a task-oriented engineering workspace.
+   All interactive verification forms retain their existing IDs and trust states. */
+body[data-surface="public"] { background: #f6f7f9; color: #14213d; color-scheme: light; }
+body[data-surface="public"] .topbar, body[data-surface="public"] .footer { border-color: #dce1e8; }
+body[data-surface="public"] .brand, body[data-surface="public"] h1,
+body[data-surface="public"] .product-section h2 { color: #14213d; }
+body[data-surface="public"] p, body[data-surface="public"] nav a { color: #47566b; }
+body[data-surface="public"] nav a:hover, body[data-surface="public"] nav a[aria-current] { color: #14213d; background: #e5eaf1; }
+body[data-surface="public"] .network { color: #36455b; border-color: #c8d1de; }
+body[data-surface="public"] .workspace-entry { color: #fff; background: #14213d; }
+body[data-surface="public"] .workspace-entry:hover { color: #fff; background: #263959; }
+body[data-surface="public"] .skip { color: #fff; }
+.product-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); padding-block: clamp(3rem, 7vw, 6rem); }
+.product-kicker { font-size: .88rem !important; font-weight: 700; margin: 0 0 1rem !important; color: #59687c !important; }
+.product-hero h1 { font-size: clamp(3.1rem, 5.8vw, 5.6rem); line-height: 1.015; letter-spacing: -.075em; }
+.product-hero h1 em { color: #14213d; font-style: normal; }
+.product-hero .hero-text > p:not(.product-kicker):not(.product-scope) { max-width: 52ch; color: #47566b; font-size: clamp(1rem, 1.6vw, 1.18rem); line-height: 1.65; }
+body[data-surface="public"] .button { border-radius: 8px; padding: .8rem 1.15rem; gap: .55rem; }
+body[data-surface="public"] .button.secondary { background: #fff; border-color: #c6cfdb; color: #14213d; }
+body[data-surface="public"] .button.secondary:hover { background: #e9edf3; border-color: #7f8fa4; }
+.product-scope { font-size: .83rem !important; margin-block: 1.1rem 0 !important; }
+.evidence-preview { min-width: 0; padding: clamp(1.3rem, 3vw, 2.1rem); background: #14213d; border: 1px solid #263959; border-radius: 16px; color: #fff; box-shadow: 0 22px 50px #14213d24; }
+.evidence-preview-top { display: flex; gap: .85rem; align-items: center; }
+.evidence-preview-top img { flex: none; border-radius: 8px; }
+.evidence-preview-top span, .evidence-claim > span { color: #becce2; font-size: .82rem; }
+.evidence-preview h2 { margin-top: .3rem; color: #fff; font-size: 1.26rem; }
+.evidence-claim { margin-block: 1.5rem; padding-block: 1.15rem; border-block: 1px solid #40516d; }
+.evidence-claim strong { display: block; font-size: clamp(3.5rem, 7vw, 5.7rem); line-height: 1.1; letter-spacing: -.075em; color: #fca311; }
+.evidence-claim strong small { font-size: .45em; color: #fff; }
+body[data-surface="public"] .evidence-preview p { color: #c6d2e6; font-size: .86rem; }
+.evidence-record { display: grid; gap: .9rem; margin: 0; }
+.evidence-record > div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.evidence-record dt { color: #becce2; }
+.evidence-record dd { text-align: right; color: #fff; font-size: .9rem; margin: 0; font-weight: 600; }
+.evidence-note { border-top: 1px solid #40516d; padding-top: 1rem; margin-top: 1.2rem; }
+.evidence-link { display: inline-flex; align-items: center; gap: .6rem; color: #fca311; font-weight: 650; margin-top: .7rem; padding-block: .45rem; text-underline-offset: 4px; }
+.product-section { margin-bottom: 3rem; }
+.section-heading { margin-bottom: 1.25rem; }
+.section-heading h2, .product-learn h2 { font-size: clamp(1.5rem, 3.2vw, 2.2rem); }
+.section-heading p, .product-learn p { margin-top: .5rem; }
+.product-paths { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .85rem; }
+.product-path { display: flex; flex-direction: column; min-width: 0; padding: 1.3rem; background: #fff; color: #14213d; text-decoration: none; border: 1px solid #d9dfe8; border-radius: 12px; }
+.product-path:hover { border-color: #14213d; box-shadow: 0 8px 20px #14213d0c; }
+.path-symbol { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 8px; font-size: 1.5rem; color: #14213d; background: #fce6bc; }
+.product-path h3 { font-size: 1.06rem; margin: 1rem 0 .55rem; letter-spacing: -.02em; }
+.product-path p { font-size: .92rem; line-height: 1.55; margin-bottom: 1.25rem; }
+.path-action { display: flex; gap: .45rem; align-items: center; margin-top: auto; font-size: .85rem; font-weight: 700; }
+.product-learn { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem; padding: clamp(1.2rem, 3vw, 2rem); border: 1px solid #d9dfe8; background: #fff; border-radius: 12px; }
+.product-learn p { max-width: 56ch; }
+
+/* The application has its own navigation, independent of the public landing. */
+body[data-surface="workspace"] { background: #0d111a; }
+body[data-surface="workspace"] .topbar .workspace-entry { background: var(--blue); }
+.workspace-nav { display: flex; flex-direction: column; align-items: stretch; gap: .75rem; border: 1px solid #303b50; border-radius: 12px; padding: 1rem; background: #151e30; }
+.workspace-heading { display: grid; gap: .25rem; padding: .35rem .55rem .9rem; border-bottom: 1px solid #35415a; }
+.workspace-heading strong { color: #fff; font-size: 1.1rem; }
+.workspace-heading span, .nav-label { color: #b7c2d5; font-size: .75rem; }
+.nav-label { font-weight: 650; padding: .35rem .55rem; }
+.nav-group { display: flex; flex-direction: column; gap: .13rem; min-width: 0; }
+.nav-group + .nav-group { border-top: 1px solid #35415a; padding-top: .65rem; }
+.workspace-nav a, .workspace-nav summary { display: block; padding: .65rem .65rem; min-height: 40px; border-radius: 6px; color: #d3dbe9; font-size: .89rem; }
+.workspace-nav a:hover, .workspace-nav summary:hover { background: #263550; color: #fff; }
+.workspace-nav a[aria-current] { background: #2e3d57; color: #fff; box-shadow: inset 3px 0 0 #fca311; font-weight: 650; }
+.workspace-nav summary { display: list-item; cursor: pointer; font-weight: 650; }
+.workspace-nav details a { margin-left: .55rem; }
+body[data-surface="workspace"] .pagehead { padding-block: 1rem 1.7rem; }
+body[data-surface="workspace"] .pagehead h1 { font-size: clamp(2rem, 3.6vw, 3.3rem); letter-spacing: -.045em; line-height: 1.13; }
+body[data-surface="workspace"] .panel { border-color: #343e51; background: #151b28; border-radius: 12px; }
+body[data-surface="workspace"] .panel.output { background: #141d2c; }
+.workspace-start { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .85rem; margin-bottom: 2.5rem; }
+.start-card, .start-link { display: flex; flex-direction: column; gap: .75rem; align-items: flex-start; min-width: 0; padding: 1.25rem; background: #151b28; border: 1px solid #343e51; border-radius: 12px; }
+.start-primary { background: #14213d; border-color: #435675; }
+.start-card h2 { font-size: 1.2rem; }
+.start-card .button { margin-top: auto; gap: .5rem; }
+.start-link a { color: #fca311; text-underline-offset: 4px; font-weight: 650; }
+.start-link p { font-size: .88rem; }
+.workspace-evidence-heading { display: grid; gap: .45rem; margin-bottom: 1rem; }
+@media (min-width: 1120px) {
+  body[data-surface="workspace"] { display: grid; grid-template-columns: minmax(13.5rem, 15rem) minmax(0, 1fr); grid-template-rows: auto 1fr auto; column-gap: 1.75rem; padding-inline: max(2.5rem, calc((100vw - 88rem) / 2)); }
+  body[data-surface="workspace"] .topbar, body[data-surface="workspace"] .footer { grid-column: 1 / -1; width: 100%; }
+  body[data-surface="workspace"] .workspace-nav { grid-column: 1; align-self: start; width: 100%; margin-top: 1.5rem; }
+  body[data-surface="workspace"] main { grid-column: 2; width: 100%; min-width: 0; margin-top: 1.5rem; }
+}
+@media (max-width: 1119px) {
+  .workspace-nav { margin-top: 1rem; }
+  .workspace-heading { padding-bottom: .65rem; }
+  .nav-group { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .nav-group .nav-label { flex-basis: 100%; }
+  .workspace-nav details a { display: inline-block; margin: 0; }
+  body[data-surface="workspace"] .pagehead { padding-top: 1.65rem; }
+  .product-paths { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 680px) {
+  .product-hero, .workspace-start { grid-template-columns: minmax(0,1fr); }
+  .product-hero h1 { font-size: clamp(2.8rem, 12vw, 4rem); }
+  .product-paths { grid-template-columns: minmax(0,1fr); }
+  .product-hero { padding-block: 2.7rem; }
+  .product-path { padding: 1.1rem; }
+  .workspace-nav { padding: .6rem; gap: .45rem; }
+  .workspace-nav a, .workspace-nav summary { font-size: .84rem; padding: .55rem; }
+  .evidence-record { gap: .65rem; }
+}
+
+/* Keep the two static public pages in the same light visual system. */
+body[data-surface="public"] .public-page h2,
+body[data-surface="public"] .public-page h3,
+body[data-surface="public"] .public-details summary { color: #14213d; }
+body[data-surface="public"] .public-page .panel { background: #fff; border-color: #d9dfe8; border-radius: 12px; }
+body[data-surface="public"] .public-page .public-note { background: #e9eef6; border-color: #c6d1e1; }
+body[data-surface="public"] .public-page .button:not(.primary) { background: #fff; color: #14213d; border-color: #c6cfdb; }
+body[data-surface="public"] .public-page .button:not(.primary):hover { background: #e9edf3; border-color: #7f8fa4; }
+body[data-surface="public"] .public-link,
+body[data-surface="public"] .public-details a,
+body[data-surface="public"] .public-page .solution-name,
+body[data-surface="public"] .protocol-steps li::marker { color: #8b4a09; }
+body[data-surface="public"] .public-page .protocol-steps li,
+body[data-surface="public"] .public-details,
+body[data-surface="public"] .public-details details + details,
+body[data-surface="public"] .solution-evidence { border-color: #d9dfe8; }

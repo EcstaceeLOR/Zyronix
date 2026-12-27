@@ -37,6 +37,21 @@ try {
   await page.keyboard.press('Enter');
   assert.equal(await page.evaluate(() => document.activeElement.id), 'main');
 
+  assert.equal(await page.locator('#workspace-navigation').isHidden(), true);
+  await page.screenshot({ path: `${screenshots}/product-home-desktop.png`, fullPage: true });
+  await page.locator('#workspace-link').click();
+  await heading(page, 'Protocol dashboard');
+  assert.equal(await page.locator('#workspace-navigation').isVisible(), true);
+  assert.equal(await page.locator('#protocol-tools').getAttribute('open'), null);
+  await page.screenshot({ path: `${screenshots}/workspace-dashboard-desktop.png`, fullPage: true });
+  await page.locator('#protocol-tools summary').click();
+  await page.locator('.workspace-nav a[href="#core-v2"]').click();
+  await heading(page, /Core V2/);
+  assert.equal(await page.locator('#protocol-tools').getAttribute('open'), '');
+  await page.locator('#home-link').click();
+  await heading(page, /Private intelligence/);
+  assert.equal(await page.locator('#workspace-navigation').isHidden(), true);
+
   const protocol = page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Protocol' });
   await protocol.focus();
   await page.keyboard.press('Enter');
@@ -90,7 +105,7 @@ try {
   const reflow = await desktop.newPage();
   for (const width of [320, 390, 680, 681, 760, 761, 920, 921, 1440]) {
     await reflow.setViewportSize({ width, height: 880 });
-    for (const path of ['/', '/protocol/', '/solutions/', '/#core-v2', '/#delegation']) {
+    for (const path of ['/', '/protocol/', '/solutions/', '/#dashboard', '/#studio', '/#core-v2', '/#delegation']) {
       await reflow.goto(origin + path);
       if (path === '/#core-v2') await reflow.locator('#challenge-timeline').waitFor();
       await noOverflow(reflow);

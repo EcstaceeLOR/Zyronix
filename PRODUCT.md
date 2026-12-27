@@ -13,6 +13,32 @@ AI performance claims are often unauditable because model parameters and benchma
 
 Zyronix makes Stellar the shared verification and policy layer. It does not run expensive model inference on-chain. Off-chain tools prepare the data and generate proofs; Soroban verifies proof statements, records certificates and enforces authorization conditions.
 
+## Product direction: from infrastructure to usable verification
+
+The primary user journey is **evaluate → prove → certify → verify → consume**. A new
+developer should choose an outcome first; the specific circuit, admission profile,
+contract address and key remain explicit where a trust or signing decision needs them.
+This is not an unrestricted AI hosting or model-certification platform.
+
+Three product surfaces serve different needs:
+
+| Surface | User job | Entry point |
+| --- | --- | --- |
+| Public website | Understand the supported claims and independently inspect published evidence | Home, Protocol, Solutions |
+| Workspace | Generate proofs, verify certificates, inspect identity and connect a relying application | Dashboard, Proof Studio, Verify, Passports, Connect |
+| Developer resources | Reproduce, integrate and operate the existing protocol | Connect, SDK and technical documentation |
+
+Registry and history expose public evidence. Core V2, challenge and artifact tooling
+remain available under Protocol tools; the workspace does not treat each experiment as
+a standalone product. Wallet access and privacy controls remain separate preferences.
+Existing routes and trust boundaries are preserved.
+
+The next product milestone is a guided evaluation-to-certificate journey: a scoped
+project, supported relation and benchmark selection, local witness preparation and
+proof, explicit certification review, and verification of the resulting certificate.
+Persistent project/model management and a deployed Nexus-backed account workspace are
+targets, not features implied by this navigation reorganization.
+
 ## User personas and jobs
 
 | Persona | Need | Successful outcome |

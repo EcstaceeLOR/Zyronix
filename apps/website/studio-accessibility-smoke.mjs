@@ -55,7 +55,19 @@ async function keyboard() {
   const context = await isolatedContext(browser);
   const page = await context.newPage();
   await page.goto(origin);
+  assert.equal(await page.locator('#workspace-navigation').isHidden(), true);
+  const entry = page.locator('#workspace-link');
+  await tabTo(page, entry);
+  await focusVisible(page);
+  await page.keyboard.press('Enter');
+  await page.locator('#dashboard').waitFor();
   for (const view of views.slice(1)) {
+    if (['core-v2', 'challenges', 'artifacts'].includes(view) && (await page.locator('#protocol-tools').getAttribute('open')) === null) {
+      const summary = page.locator('#protocol-tools summary');
+      await tabTo(page, summary);
+      await focusVisible(page);
+      await page.keyboard.press('Enter');
+    }
     const link = page.locator(`.workspace-nav a[href="#${view}"]`);
     await tabTo(page, link);
     await focusVisible(page);
