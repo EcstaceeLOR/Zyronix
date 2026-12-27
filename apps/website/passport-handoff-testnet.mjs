@@ -218,6 +218,9 @@ const receipt = {
   transactions: {}, handoffs: {}, completed: false,
 };
 const save = () => writeFileSync(resolve(work, 'receipt.json'), JSON.stringify(receipt, null, 2) + '\n', { mode: 0o600 });
+// Start the browser before the first Testnet write, so a failure here leaves nothing behind.
+const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || undefined });
+receipt.browser = 'Chromium ' + browser.version();
 save();
 for (const address of Object.values(receipt.roles)) {
   const funded = await fetch('https://friendbot.stellar.org/?addr=' + address, { signal: AbortSignal.timeout(60_000) });
@@ -281,8 +284,6 @@ const expected = { subject: receipt.roles.subject, controller: receipt.roles.con
   model: commitments.model_commitment, benchmark: commitments.benchmark_commitment };
 Object.assign(receipt, { model: expected.model, benchmark: expected.benchmark });
 
-const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || undefined });
-receipt.browser = 'Chromium ' + browser.version();
 save();
 try {
   for (const role of ['payer', 'subject']) {
