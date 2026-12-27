@@ -8,7 +8,8 @@
   network request. No contract, circuit or wire format changed.
 - Added an opt-in [Testnet exercise](docs/passport-handoff.md#automated-testnet-exercise)
   of the three-party passport handoff through the built site, with a separate
-  browser context for each signer. Real Freighter consent remains unverified.
+  browser context for each signer, and its [receipt](docs/deployments/passport-handoff-testnet.json).
+  Real Freighter consent remains unverified.
 
 ## Product navigation and workspace transition
 

@@ -61,8 +61,10 @@ to another host.
   account switching, Soroban authorization signing and any version difference in
   its page messages. This needs a manual Testnet walkthrough, such as the one in
   [passport handoff](passport-handoff.md).
-- Live Stellar RPC, submission, ledger confirmation and readback. The successful
-  certification and confirmation screens are not asserted.
+- Live Stellar RPC, submission, ledger confirmation and readback in CI. The opt-in
+  [passport exercise](passport-handoff.md#automated-testnet-exercise) covers them
+  for issuance and revocation only. The successful certification screen is not
+  asserted.
 - Challenge transitions against the deployed contract: its phase rules,
   authorization, archived entries and a confirmed submission.
 - Firefox, WebKit, real mobile devices and touch use of wallet flows.
