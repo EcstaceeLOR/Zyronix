@@ -37,6 +37,33 @@ keys belong in Studio or the JSON exchange.
    requires checking the transaction link and passport before retrying.
    Clearing Studio cannot revoke an already exported authorization.
 
+## Automated Testnet exercise
+
+An opt-in runner takes the same steps on Testnet with separate signers. It
+deploys fresh contracts with disposable accounts, then opens the built site in
+a separate Chromium context for each participant, holding at most that
+participant's key. Studio reads live RPC, exchanges the request and responses,
+submits the issuance and revokes the passport. One issuance has a distinct fee
+payer and needs three role approvals. In the other the subject pays, so two
+approvals are needed. The runner also tries an altered request, a declined
+approval, another role's signature, a response for another request, a duplicate
+response, assembly without approvals and a declined envelope.
+
+**It does not use the Freighter extension.** A stand-in answers the extension's
+page messages. It declines unless the runner has just compared the request with
+a call that it built independently, and then answers once. The receipt records
+`extension_consent` as `not_exercised`.
+
+With a clean checkout and the [passport build](agent-passports-v1.md#signed-synthetic-testnet-exercise),
+run `npm run site:build`, serve `dist/site` on `http://127.0.0.1:3014`, then from
+`experiments/bls12-381`:
+
+```sh
+ZYRONIX_PASSPORT_WASM="$PWD/target/wasm32v1-none/release/zyronix_agent_passport.wasm" \
+  node testnet-demo.mjs target/wasm32v1-none/release/zyronix_bls_experiment.wasm \
+  target/debug/zyronix-bls-prover /tmp/new-passport-handoff "$(git rev-parse HEAD)" --passport-handoff
+```
+
 ## Wire contract and limits
 
 The compact `zyronix.passport.request.v1` JSON is serialized by

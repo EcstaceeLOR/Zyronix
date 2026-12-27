@@ -15,7 +15,7 @@ const struct = o => scvSortedMap(Object.entries(o).map(([k,v]) => new xdr.ScMapE
 const proofValue = p => struct({a:bytes(p.a),b:bytes(p.b),c:bytes(p.c)});
 const valueHex = v => hex(scValToNative(v));
 
-export async function exercisePassport({ server, source, roles, receipt, commitments, issuer, send, sendMulti, simulate, read, prove, save, work, passportWasm, delegationWasm, recovery = false }) {
+export async function exercisePassport({ server, source, roles, receipt, commitments, issuer, send, sendMulti, simulate, read, prove, save, work, passportWasm, delegationWasm, recovery = false, handoff }) {
   const subject=roles.subject.publicKey(), controller=roles.controller.publicKey(), owner=roles.modelOwner.publicKey();
   const benchmarkOwner=roles.benchmarkOwner.publicKey();
   assert.equal(new Set([source,subject,controller,owner,benchmarkOwner]).size,5);
@@ -100,6 +100,15 @@ export async function exercisePassport({ server, source, roles, receipt, commitm
     assert.equal(await live(source,controller,model,benchmark),false);
     if(negativeRoles) await deny("duplicate_passport",client.issue(expected,cert.id,expiry),/Error\(Contract, #3\)/);
     return {id:pid,certificate:cert.id,nonce:cert.nonce,record,authorized_before:true};
+  }
+
+  if (handoff) {
+    // Issuance, inspection and revocation then happen in Studio, one browser context per role.
+    await handoff({ server, client, trust, expected, roles, receipt, certificate, save });
+    receipt.contract=registry;
+    receipt.wasm_sha256=hex(registryHash);receipt.wasm_bytes=passportWasm.length;
+    save();
+    return;
   }
 
   const delegation = delegationWasm && await (await import("./delegation-testnet.mjs")).deployDelegation({
