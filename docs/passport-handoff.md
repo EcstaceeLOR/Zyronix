@@ -56,12 +56,14 @@ a call that it built independently, and then answers once. The receipt records
 
 With a clean checkout and the [passport build](agent-passports-v1.md#signed-synthetic-testnet-exercise),
 run `npm run site:build`, serve `dist/site` on `http://127.0.0.1:3014`, then from
-`experiments/bls12-381`:
+the repository root:
 
 ```sh
-ZYRONIX_PASSPORT_WASM="$PWD/target/wasm32v1-none/release/zyronix_agent_passport.wasm" \
-  node testnet-demo.mjs target/wasm32v1-none/release/zyronix_bls_experiment.wasm \
-  target/debug/zyronix-bls-prover /tmp/new-passport-handoff "$(git rev-parse HEAD)" --passport-handoff
+build=experiments/bls12-381/target
+node apps/website/passport-handoff-testnet.mjs \
+  "$build/wasm32v1-none/release/zyronix_bls_experiment.wasm" \
+  "$build/wasm32v1-none/release/zyronix_agent_passport.wasm" \
+  "$build/debug/zyronix-bls-prover" /tmp/new-passport-handoff
 ```
 
 ## Wire contract and limits

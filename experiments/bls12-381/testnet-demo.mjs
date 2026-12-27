@@ -7,16 +7,15 @@ import assert from "node:assert/strict";
 
 const [wasmPath,prover,workPath,sourceCommit,mode,...extra] = process.argv.slice(2);
 if (!wasmPath||!prover||!workPath||!/^[0-9a-f]{40}$/.test(sourceCommit??"")||
-    (mode!==undefined&&!["--challenge","--local-challenge","--passport","--passport-handoff","--delegation","--local-delegation"].includes(mode))||extra.length) {
-    throw Error("usage: node testnet-demo.mjs WASM PROVER NEW_WORK_DIR SOURCE_COMMIT [--challenge | --local-challenge | --passport | --passport-handoff | --delegation | --local-delegation]");
+    (mode!==undefined&&!["--challenge","--local-challenge","--passport","--delegation","--local-delegation"].includes(mode))||extra.length) {
+    throw Error("usage: node testnet-demo.mjs WASM PROVER NEW_WORK_DIR SOURCE_COMMIT [--challenge | --local-challenge | --passport | --delegation | --local-delegation]");
 }
 const recovery = mode === "--local-delegation";
 const local = mode === "--local-challenge" || recovery;
 const delegationWasm = recovery || mode === "--delegation" ? readFileSync(process.env.ZYRONIX_DELEGATION_WASM) : null;
-const passportMode = recovery || mode === "--passport" || mode === "--passport-handoff" || mode === "--delegation";
+const passportMode = recovery || mode === "--passport" || mode === "--delegation";
 const challenge = mode && !passportMode ? (await import("./challenge-testnet.mjs")).exerciseChallenge : null;
 const passport = passportMode ? (await import("./passport-testnet.mjs")).exercisePassport : null;
-const studio = mode === "--passport-handoff" ? (await import("../../apps/website/passport-handoff-testnet.mjs")).exerciseHandoff : null;
 const roleAuth = passportMode ? (await import("./passport-auth.mjs")).sendWithRoles : null;
 const passportWasm = passportMode ? readFileSync(process.env.ZYRONIX_PASSPORT_WASM) : null;
 if ((challenge || passportMode) && (execFileSync("git", ["rev-parse", "HEAD"], {encoding:"utf8"}).trim() !== sourceCommit ||
@@ -161,8 +160,7 @@ if (challenge) {
         assert.notEqual(receipt.inactive_profile, receipt.profile);
         await send("disable_alternate", c.call("disable", bytes(receipt.inactive_profile, 32)));
     }
-    await passport({server,source,roles,receipt,commitments,issuer:c,send,sendMulti,simulate,read,prove,save,work,passportWasm,delegationWasm,recovery,
-        handoff:studio && (options=>studio({...options,payer:signer}))});
+    await passport({server,source,roles,receipt,commitments,issuer:c,send,sendMulti,simulate,read,prove,save,work,passportWasm,delegationWasm,recovery});
     if (recovery) {
         const { exerciseRecovery } = await import("../../scripts/test-delegation-archival.mjs");
         receipt.recovery = await exerciseRecovery({ server, source, signer, receipt, simulate, sendMulti, roles });

@@ -1,14 +1,23 @@
-// Opt-in live exercise of the Studio passport handoff, started by
-// `experiments/bls12-381/testnet-demo.mjs ... --passport-handoff`. Never part of CI.
+// Opt-in live exercise of the Studio passport handoff on Stellar Testnet. Never part of CI.
+// Run from the repository root of a clean checkout, with the built site served at ZYRONIX_REVIEW_URL:
+//   node apps/website/passport-handoff-testnet.mjs ISSUER_WASM PASSPORT_WASM PROVER NEW_WORK_DIR
 // The site, the browser contexts, Testnet RPC, signatures and transactions are real. The Freighter
 // extension is NOT: a stand-in answers its page messages with one disposable key per context, so
 // this run is no evidence of extension consent. The stand-in declines by default. The runner
 // enables one answer at a time, after comparing the request with a call it built itself.
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
-import { Networks, TransactionBuilder, hash, rpc, xdr } from '@stellar/stellar-sdk';
+import { execFileSync } from 'node:child_process';
+import { createHash, randomBytes } from 'node:crypto';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import {
+  Address, BASE_FEE, Keypair, Networks, Operation, TransactionBuilder, hash, rpc, scValToNative, xdr,
+} from '@stellar/stellar-sdk';
 import { chromium } from 'playwright';
-import { passportId } from '../../dist/sdk/typescript/src/passport.js';
+import { BlsClient } from '../../dist/sdk/typescript/src/bls.js';
+import { PassportClient, passportId } from '../../dist/sdk/typescript/src/passport.js';
+import { sendWithRoles } from '../../experiments/bls12-381/passport-auth.mjs';
+import { ROWS, randomSalt, writePrivateFile } from './atlas16.js';
 import { RPC, isolatedContext, origin, syntheticWallet } from './synthetic-testnet.mjs';
 
 const FEE_CAP = 1_000_000;
@@ -179,24 +188,118 @@ async function handoff(browser, { client, server, trust, expected, certificate, 
     authorized_before_revocation: true, authorized_after_revocation: false };
 }
 
-export async function exerciseHandoff({ receipt, certificate, save, ...options }) {
-  const page = await fetch(origin + '/site.js');
-  assert.ok(page.ok, 'Serve the built dist/site at ' + origin);
-  receipt.exercise = 'passport_studio_handoff_v1';
-  receipt.wallet = { extension_consent: 'not_exercised',
-    signer: 'disposable-key stand-in for the Freighter page messages, one per browser context' };
-  receipt.site_js_sha256 = createHash('sha256').update(Buffer.from(await page.arrayBuffer())).digest('hex');
-  receipt.handoffs = {};
-  const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || undefined });
-  receipt.browser = 'Chromium ' + browser.version();
-  save();
-  try {
-    for (const source of ['payer', 'subject']) {
-      const { id, nonce } = await certificate('handoff_' + source);
-      const result = await handoff(browser, { ...options, certificate: id, source });
-      receipt.handoffs[source] = { ...result, nonce };
-      save();
-      console.error('handoff with source', source, result.issue.hash, result.issue.ledger);
-    }
-  } finally { await browser.close(); }
+const [issuerWasmPath, passportWasmPath, prover, workPath, ...extra] = process.argv.slice(2);
+if (!workPath || extra.length) {
+  throw Error('usage: node apps/website/passport-handoff-testnet.mjs ISSUER_WASM PASSPORT_WASM PROVER NEW_WORK_DIR');
 }
+const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
+assert.equal(git('status', '--porcelain', '--untracked-files=no'), '', 'Evidence requires a clean checkout');
+const site = await fetch(origin + '/site.js');
+assert.ok(site.ok, 'Serve the built dist/site at ' + origin);
+const work = resolve(workPath);
+mkdirSync(work, { mode: 0o700 });
+
+const sha256 = data => createHash('sha256').update(data).digest('hex');
+const hex = value => Buffer.from(value).toString('hex');
+const server = new rpc.Server(RPC);
+const network = await server.getNetwork();
+assert.equal(network.passphrase, Networks.TESTNET);
+const payer = Keypair.random(), benchmarkOwner = Keypair.random();
+const roles = { subject: Keypair.random(), controller: Keypair.random(), modelOwner: Keypair.random() };
+const source = payer.publicKey();
+const receipt = {
+  exercise: 'passport_studio_handoff_v1', scope: 'synthetic_development_setup', network: 'testnet', rpc: RPC,
+  protocol: network.protocolVersion, source_commit: git('rev-parse', 'HEAD'),
+  wallet: { extension_consent: 'not_exercised',
+    signer: 'disposable-key stand-in for the Freighter page messages, one per browser context' },
+  site_js_sha256: sha256(Buffer.from(await site.arrayBuffer())),
+  roles: { payer: source, benchmark_owner: benchmarkOwner.publicKey(),
+    ...Object.fromEntries(Object.entries(roles).map(([name, key]) => [name, key.publicKey()])) },
+  transactions: {}, handoffs: {}, completed: false,
+};
+const save = () => writeFileSync(resolve(work, 'receipt.json'), JSON.stringify(receipt, null, 2) + '\n', { mode: 0o600 });
+save();
+for (const address of Object.values(receipt.roles)) {
+  const funded = await fetch('https://friendbot.stellar.org/?addr=' + address, { signal: AbortSignal.timeout(60_000) });
+  assert.ok(funded.ok, 'Testnet faucet returned HTTP ' + funded.status);
+  await server.getAccount(address);
+}
+
+const draftOf = async operation => new TransactionBuilder(await server.getAccount(source),
+  { fee: BASE_FEE, networkPassphrase: Networks.TESTNET }).addOperation(operation).setTimeout(180).build();
+const call = async (name, operation, signers) => sendWithRoles({ server, payer, draft: await draftOf(operation), operation,
+  roles: signers, name, receipt, save });
+async function deploy(name, path, constructorArgs) {
+  const wasm = readFileSync(path), wasmHash = createHash('sha256').update(wasm).digest();
+  const submit = async (step, operation) => {
+    const prepared = await server.prepareTransaction(await draftOf(operation));
+    assert.ok(BigInt(prepared.fee) <= 5_000_000_000n, 'Testnet fee cap exceeded');
+    prepared.sign(payer);
+    const sent = await server.sendTransaction(prepared);
+    assert.equal(sent.status, 'PENDING', step);
+    const result = await server.pollTransaction(sent.hash, { attempts: 24 });
+    assert.equal(result.status, rpc.Api.GetTransactionStatus.SUCCESS, step);
+    receipt.transactions[step] = { hash: sent.hash, ledger: result.ledger, max_fee_stroops: prepared.fee,
+      charged_fee_stroops: result.resultXdr.feeCharged.toString() };
+    save();
+    return scValToNative(result.returnValue);
+  };
+  assert.equal(hex(await submit(name + '_upload', Operation.uploadContractWasm({ wasm }))), hex(wasmHash));
+  const contract = await submit(name + '_deploy', Operation.createCustomContract({ wasmHash,
+    address: Address.fromString(source), constructorArgs }));
+  Object.assign(receipt, { [name]: contract, [name + '_wasm_sha256']: hex(wasmHash) });
+  save();
+  return contract;
+}
+
+// A synthetic model and benchmark. The witness and proving key stay in the private work directory.
+const run = (...args) => JSON.parse(execFileSync(prover, args, { encoding: 'utf8', maxBuffer: 1024 * 1024 }));
+const witness = resolve(work, 'witness.secret'), provingKey = resolve(work, 'key.secret');
+writeFileSync(witness, writePrivateFile({
+  model: { value: { weights: [0, 0], bias: 0, threshold: 1 }, salt: randomSalt() },
+  benchmark: { value: Array.from({ length: ROWS }, (_, i) => ({ features: [0, 0], label: i === 0 })), salt: randomSalt() },
+}), { mode: 0o600, flag: 'wx' });
+const key = run('setup', provingKey), commitments = run('commitments', witness);
+const proverSource = ['lib.rs', 'atlas.rs'].map(name => readFileSync(`experiments/bls12-381/prover/src/${name}`));
+
+const issuer = await deploy('issuer', issuerWasmPath, [Address.fromString(source).toScVal()]);
+const core = new BlsClient(issuer, source, server);
+receipt.profile = hex(scValToNative(await call('admit', core.admit({
+  relation: 'atlas16-bls12-381-threshold-v1', model_owner: receipt.roles.modelOwner,
+  benchmark_owner: receipt.roles.benchmark_owner, ...commitments,
+  circuit_digest: sha256(Buffer.concat(proverSource)), setup_digest: sha256(JSON.stringify(key)), key,
+}), [payer, roles.modelOwner, benchmarkOwner])));
+receipt.policy = hex(scValToNative(await call('publish_policy',
+  core.publishPolicy({ profile: receipt.profile, minimum: 12, max_age_ledgers: 5000 }), [payer])));
+const registry = await deploy('registry', passportWasmPath,
+  [Address.fromString(issuer).toScVal(), xdr.ScVal.scvBytes(Buffer.from(receipt.policy, 'hex'))]);
+const trust = { registry, registryWasm: receipt.registry_wasm_sha256, issuer, issuerWasm: receipt.issuer_wasm_sha256,
+  policy: receipt.policy };
+const client = new PassportClient(trust, source, server);
+await client.assertBinding();
+const expected = { subject: receipt.roles.subject, controller: receipt.roles.controller,
+  model: commitments.model_commitment, benchmark: commitments.benchmark_commitment };
+Object.assign(receipt, { model: expected.model, benchmark: expected.benchmark });
+
+const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || undefined });
+receipt.browser = 'Chromium ' + browser.version();
+save();
+try {
+  for (const role of ['payer', 'subject']) {
+    const nonce = hex(randomBytes(32));
+    const context = await core.blsContext(receipt.profile, expected.subject, nonce);
+    const { curve, relation, ...evaluation } = run('prove', provingKey, witness, context, '12');
+    const vector = { curve: 'bls12-381', relation, key, evaluation };
+    // A public proof package, for the independent Python verifier.
+    writeFileSync(resolve(work, `vector-${role}.json`), JSON.stringify(vector, null, 2) + '\n');
+    const certificate = hex(scValToNative(await call('certify_' + role,
+      core.blsCertify(receipt.profile, expected.subject, nonce, vector, relation), [roles.subject])));
+    receipt.handoffs[role] = { nonce, ...await handoff(browser,
+      { client, server, trust, expected, certificate, payer, roles, source: role }) };
+    save();
+    console.error('handoff with source', role, receipt.handoffs[role].issue.hash);
+  }
+} finally { await browser.close(); }
+receipt.completed = true;
+save();
+console.log(JSON.stringify(receipt, null, 2));
