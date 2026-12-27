@@ -21,6 +21,19 @@ import { ROWS, randomSalt, writePrivateFile } from './atlas16.js';
 import { RPC, isolatedContext, origin, syntheticWallet } from './synthetic-testnet.mjs';
 
 const FEE_CAP = 1_000_000;
+// The public RPC sometimes refuses a simulation for lack of capacity. Nothing has been decided then,
+// so the same step is repeated, as Studio's message asks. Every repeat is counted in the receipt.
+const BUSY = /preflight queue full/i;
+let busyRetries = 0;
+async function whenFree(step) {
+  for (let attempt = 1; ; attempt++) {
+    try { return await step(); } catch (error) {
+      if (!BUSY.test(error.message) || attempt === 6) throw error;
+      busyRetries++;
+      await new Promise(done => setTimeout(done, 5_000 * attempt));
+    }
+  }
+}
 const callOf = operation => operation.body.value.hostFunction.value.toXDR('base64');
 
 async function answer(page, pattern, tone) {
@@ -42,14 +55,16 @@ async function join(browser, values, key) {
   for (const [name, value] of Object.entries(values)) {
     if (name !== 'task') await page.locator(`#passport-form [name="${name}"]`).fill(String(value));
   }
-  const press = async (name, pattern, tone) => {
+  // Studio sets these synchronously on a click, so an earlier status line is never taken for the answer.
+  const settled = () => page.waitForFunction(() => !document.getElementById('passport-prepare').disabled &&
+    !document.getElementById('passport-form').inert, null, { timeout: 120_000 });
+  const press = (name, pattern, tone, before) => whenFree(async () => {
+    before?.();
     await page.locator('#passport-' + name).click();
-    // The handler sets these synchronously, so an earlier status line is never mistaken for the answer.
-    await page.waitForFunction(() => !document.getElementById('passport-prepare').disabled &&
-      !document.getElementById('passport-form').inert, null, { timeout: 120_000 });
+    await settled();
     await answer(page, pattern, tone);
-  };
-  return { page, wallet, press,
+  });
+  return { page, wallet, press, settled,
     paste: value => page.locator('#passport-import').fill(typeof value === 'string' ? value : JSON.stringify(value)),
     leave: async () => {
       assert.deepEqual(context.pageErrors, []);
@@ -119,8 +134,7 @@ async function handoff(browser, { client, server, trust, expected, certificate, 
     await signer.press('load', /Request matches/, 'good');
     await signer.page.locator('#passport-role').selectOption(role);
     if (!responses.length) await refuse(signer, 'sign', 'declined_role_approval', /Wallet declined/);
-    approveOnce(signer.wallet, call, request.deadline);
-    await signer.press('sign', /Signature verified/, 'good');
+    await signer.press('sign', /Signature verified/, 'good', () => approveOnce(signer.wallet, call, request.deadline));
     responses.push(JSON.parse(await signer.page.locator('#passport-response').inputValue()));
     await signer.leave();
   }
@@ -150,20 +164,26 @@ async function handoff(browser, { client, server, trust, expected, certificate, 
     assert.equal(transaction.operations[0].auth.length, 3);
     assert.ok(Number(transaction.fee) <= FEE_CAP);
   };
-  await review();
-  await refuse(coordinator, 'confirm', 'declined_source_envelope', /did not sign/);
-  assert.equal(await client.get(passport), null, 'nothing is issued before the source approves');
-  await review();
+  // Studio drops the reviewed envelope whenever a confirmation stops, so a repeat starts with a new review.
+  const confirm = (who, again, pattern, tone) => whenFree(async () => {
+    await again();
+    await who.page.locator('#passport-confirm').click();
+    await who.settled();
+    await answer(who.page, pattern, tone);
+  });
+  await confirm(coordinator, review, /did not sign/, 'bad');
+  refused.push('declined_source_envelope');
+  assert.equal(await whenFree(() => client.get(passport)), null, 'nothing is issued before the source approves');
   coordinator.wallet.sign = 'sign';
-  await coordinator.press('confirm', /Issuance confirmed at ledger/, 'good');
+  await confirm(coordinator, review, /Issuance confirmed at ledger/, 'good');
   const issue = await submitted(server, coordinator.page);
   await coordinator.leave();
 
   // Read back outside Studio, then in a fresh context without any wallet.
-  const record = await client.get(passport);
+  const record = await whenFree(() => client.get(passport));
   assert.deepEqual(record, { ...expected, certificate, profile: request.profile, issued_at: issue.ledger,
     expires_at: expiry, revoked: false });
-  assert.equal(await client.authorized(passport, expected), true);
+  assert.equal(await whenFree(() => client.authorized(passport, expected)), true);
   const inspect = async pattern => {
     const observer = await join(browser, { task: 'inspect', source: payer.publicKey(), passport, ...trust });
     await observer.press('prepare', /Historical passport and current policy inspected/);
@@ -174,12 +194,11 @@ async function handoff(browser, { client, server, trust, expected, certificate, 
 
   const controller = await join(browser, { task: 'revoke', source: expected.controller, actor: expected.controller, passport,
     cap: FEE_CAP, ...trust }, roles.controller);
-  await controller.press('prepare', /Review all parameters/);
   controller.wallet.sign = 'sign';
-  await controller.press('confirm', /Confirmed at ledger/, 'good');
+  await confirm(controller, () => controller.press('prepare', /Review all parameters/), /Confirmed at ledger/, 'good');
   const revoke = await submitted(server, controller.page);
   await controller.leave();
-  assert.equal(await client.authorized(passport, expected), false);
+  assert.equal(await whenFree(() => client.authorized(passport, expected)), false);
   await inspect(/Current pinned authorization\s*Denied/i);
 
   return { source_role: source, source: values.source, passport, certificate, request_id: first.request,
@@ -230,12 +249,12 @@ for (const address of Object.values(receipt.roles)) {
 
 const draftOf = async operation => new TransactionBuilder(await server.getAccount(source),
   { fee: BASE_FEE, networkPassphrase: Networks.TESTNET }).addOperation(operation).setTimeout(180).build();
-const call = async (name, operation, signers) => sendWithRoles({ server, payer, draft: await draftOf(operation), operation,
-  roles: signers, name, receipt, save });
+const call = async (name, operation, signers) => whenFree(async () => sendWithRoles({ server, payer, draft: await draftOf(operation), operation,
+  roles: signers, name, receipt, save }));
 async function deploy(name, path, constructorArgs) {
   const wasm = readFileSync(path), wasmHash = createHash('sha256').update(wasm).digest();
   const submit = async (step, operation) => {
-    const prepared = await server.prepareTransaction(await draftOf(operation));
+    const prepared = await whenFree(async () => server.prepareTransaction(await draftOf(operation)));
     assert.ok(BigInt(prepared.fee) <= 5_000_000_000n, 'Testnet fee cap exceeded');
     prepared.sign(payer);
     const sent = await server.sendTransaction(prepared);
@@ -288,7 +307,7 @@ save();
 try {
   for (const role of ['payer', 'subject']) {
     const nonce = hex(randomBytes(32));
-    const context = await core.blsContext(receipt.profile, expected.subject, nonce);
+    const context = await whenFree(() => core.blsContext(receipt.profile, expected.subject, nonce));
     const { curve, relation, ...evaluation } = run('prove', provingKey, witness, context, '12');
     const vector = { curve: 'bls12-381', relation, key, evaluation };
     // A public proof package, for the independent Python verifier.
@@ -305,7 +324,8 @@ try {
   // Nothing from this exercise stays usable, including after a failed run.
   await call('disable_profile', core.blsDisable(receipt.profile), [payer]);
 }
-assert.equal(await core.profileActive(receipt.profile), false);
+assert.equal(await whenFree(() => core.profileActive(receipt.profile)), false);
+receipt.rpc_busy_retries = busyRetries;
 receipt.completed = true;
 save();
 console.log(JSON.stringify(receipt, null, 2));
