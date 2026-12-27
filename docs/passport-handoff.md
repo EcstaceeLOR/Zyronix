@@ -47,7 +47,8 @@ submits the issuance and revokes the passport. One issuance has a distinct fee
 payer and needs three role approvals. In the other the subject pays, so two
 approvals are needed. The runner also tries an altered request, a declined
 approval, another role's signature, a response for another request, a duplicate
-response, assembly without approvals and a declined envelope.
+response, assembly without approvals and a declined envelope. It disables its
+profile at the end, also after a failed run.
 
 **It does not use the Freighter extension.** A stand-in answers the extension's
 page messages. It declines unless the runner has just compared the request with

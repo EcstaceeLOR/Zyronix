@@ -37,7 +37,7 @@ async function join(browser, values, key) {
   if (wallet) wallet.sign = 'reject';
   const page = await context.newPage();
   await page.route(RPC + '**', route => route.continue());
-  await page.goto(origin + '/#passports');
+  await page.goto(origin + '/#passports', { timeout: 120_000 });
   await page.locator('#passport-form [name=task]').selectOption(values.task);
   for (const [name, value] of Object.entries(values)) {
     if (name !== 'task') await page.locator(`#passport-form [name="${name}"]`).fill(String(value));
@@ -299,7 +299,12 @@ try {
     save();
     console.error('handoff with source', role, receipt.handoffs[role].issue.hash);
   }
-} finally { await browser.close(); }
+} finally {
+  await browser.close();
+  // Nothing from this exercise stays usable, including after a failed run.
+  await call('disable_profile', core.blsDisable(receipt.profile), [payer]);
+}
+assert.equal(await core.profileActive(receipt.profile), false);
 receipt.completed = true;
 save();
 console.log(JSON.stringify(receipt, null, 2));
